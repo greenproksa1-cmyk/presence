@@ -134,6 +134,6 @@ export function getSiteUrl(): string {
   return raw.replace(/\/+$/, "");
 }
 
-export function ticketUrl(token: string): string {
-  return `${getSiteUrl()}/ticket/${token}`;
+export function ticketUrl(token: string, locale: "ar" | "en" = "ar"): string {
+  return `${getSiteUrl()}/${locale}/ticket/${token}`;
 }

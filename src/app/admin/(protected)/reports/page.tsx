@@ -1,10 +1,11 @@
-import { Download } from "lucide-react";
+﻿import { Download } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { Badge, Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,7 @@ export default async function AdminReportsPage() {
     ).sort((a, b) => b.count - a.count);
     byCountry = toBuckets(
       countryRows.map((row) => ({ key: row.countryCode, count: row._count._all })),
-      "—",
+      "â€”",
     ).sort((a, b) => b.count - a.count);
 
     const perDay = new Map<string, number>();
@@ -75,16 +76,16 @@ export default async function AdminReportsPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">
-            <a href="/api/admin/export?type=registrations">
+            <Link href="/api/admin/export?type=registrations">
               <Download className="h-4 w-4" aria-hidden="true" />
               {labels.exportRegistrations}
-            </a>
+            </Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <a href="/api/admin/export?type=checkins">
+            <Link href="/api/admin/export?type=checkins">
               <Download className="h-4 w-4" aria-hidden="true" />
               {labels.exportCheckIns}
-            </a>
+            </Link>
           </Button>
         </div>
       </header>

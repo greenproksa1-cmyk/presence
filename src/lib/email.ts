@@ -2,6 +2,7 @@ import QRCode from "qrcode";
 import { prisma } from "@/lib/db";
 import { ticketUrl, getSiteUrl } from "@/lib/crypto";
 import { getEventSettings, formatEventDate } from "@/lib/site-content";
+import { event } from "@/config/event";
 import type { Locale } from "@/lib/types";
 import { localized } from "@/i18n";
 
@@ -50,8 +51,7 @@ function buildEmailHtml(options: {
   const labels = ar
     ? {
         greeting: "مرحبًا",
-        intro:
-          "تم تأكيد تسجيلك في منتدى مكة الغذائي للإعاشة والتموين. تذكرتك الإلكترونية جاهزة أدناه.",
+        intro: `تم تأكيد تسجيلك في ${options.brandName}. تذكرتك الإلكترونية جاهزة أدناه.`,
         date: "تاريخ المنتدى",
         venue: "مكان الإقامة",
         registration: "رقم التسجيل",
@@ -63,8 +63,7 @@ function buildEmailHtml(options: {
       }
     : {
         greeting: "Hello",
-        intro:
-          "Your registration for Makkah Food Catering & Supply Forum is confirmed. Your e-ticket is below.",
+        intro: `Your registration for ${options.brandName} is confirmed. Your e-ticket is below.`,
         date: "Forum date",
         venue: "Venue",
         registration: "Registration no.",
@@ -199,7 +198,7 @@ export async function sendTicketEmail(payload: SendTicketPayload): Promise<SendT
     return finish("SKIPPED", { error: "EMAIL_NOT_CONFIGURED" });
   }
 
-  const link = ticketUrl(payload.token);
+  const link = ticketUrl(payload.token, locale);
   let qrBuffer: Buffer;
   try {
     qrBuffer = await QRCode.toBuffer(link, {
@@ -216,8 +215,8 @@ export async function sendTicketEmail(payload: SendTicketPayload): Promise<SendT
   }
 
   const subject = ar
-    ? `تذكرة الحضور ${payload.registrationNumber} — منتدى مكة الغذائي`
-    : `Your ticket ${payload.registrationNumber} — Makkah Food Forum`;
+    ? `تذكرة الحضور ${payload.registrationNumber} — ${event.shortNameAr}`
+    : `Your ticket ${payload.registrationNumber} — ${event.shortNameEn}`;
 
   const html = buildEmailHtml({
     locale,

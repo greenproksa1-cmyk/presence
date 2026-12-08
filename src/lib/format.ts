@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import type { Locale } from "@/lib/types";
-import { EVENT_TIMEZONE } from "@/lib/site-content";
+import { EVENT_TIMEZONE } from "@/config/event";
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));

@@ -35,4 +35,18 @@ export function otherLocale(locale: Locale): Locale {
   return locale === "ar" ? "en" : "ar";
 }
 
+/** Builds an absolute-path href for a localized route. */
+export function localePath(locale: Locale, path = "/"): string {
+  const clean = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  return `/${locale}${clean}`;
+}
+
+/** Replaces the locale segment of a pathname, keeping the current page. */
+export function swapLocalePath(pathname: string, next: Locale): string {
+  const parts = (pathname || "/").split("/");
+  if (isLocale(parts[1])) parts[1] = next;
+  else return `/${next}${pathname === "/" ? "" : pathname}`;
+  return parts.join("/") || `/${next}`;
+}
+
 export type { Dictionary };

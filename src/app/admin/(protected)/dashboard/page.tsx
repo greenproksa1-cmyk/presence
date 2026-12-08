@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowUpRight, CalendarCheck, CircleSlash, Ticket, Users } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { getLocale } from "@/i18n/server";
@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
             <Link href="/admin/check-in">{dict.admin.dashboard.openCheckIn}</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <a href="/api/admin/export?type=registrations">{dict.admin.dashboard.exportData}</a>
+            <Link href="/api/admin/export?type=registrations">{dict.admin.dashboard.exportData}</Link>
           </Button>
         </div>
       </header>

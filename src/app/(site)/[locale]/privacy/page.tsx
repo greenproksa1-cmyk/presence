@@ -8,23 +8,25 @@ import { PageHero } from "@/components/site/page-hero";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/format";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const settings = await getEventSettings();
-  return {
-    title: settings.content.privacy.title[locale],
-    description: settings.content.privacy.intro[locale],
-    alternates: { canonical: "/privacy" },
-  };
-}
-
 export default async function PrivacyPage() {
+  "use server";
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const settings = await getEventSettings();
   const privacy = settings.content.privacy;
   const updated = settings.updatedAt ?? new Date("2026-11-23T00:00:00+03:00");
-  const hasContact = Boolean(settings.contactEmail || settings.contactPhone);
+
+  // Contact: use database contact details, fallback to env vars
+  const dbEmail = settings.contactEmail;
+  const dbPhone = settings.contactPhone;
+  const supportEmail = process.env.SUPPORT_EMAIL?.trim() ?? "";
+  const supportPhone = process.env.SUPPORT_PHONE?.trim() ?? "";
+  const effectiveEmail = dbEmail || supportEmail;
+  const effectivePhone = dbPhone || supportPhone;
+  const hasContact = Boolean(effectiveEmail || effectivePhone);
+
+  // Format date using the existing site-content function
+  const formattedUpdated = formatEventDateCompact(locale, updated);
 
   return (
     <>
@@ -36,7 +38,7 @@ export default async function PrivacyPage() {
         currentLabel={dict.nav.privacy}
       >
         <p className="mt-4 text-[0.72rem] text-muted-soft">
-          {dict.privacy.lastUpdated}: {formatEventDateCompact(locale, updated)}
+          {dict.privacy.lastUpdated}: {formattedUpdated}
         </p>
       </PageHero>
 
@@ -51,7 +53,7 @@ export default async function PrivacyPage() {
                 <li key={section.title.en}>
                   <a
                     href={`#section-${index + 1}`}
-                    className="flex gap-2 rounded-lg px-2 py-1.5 text-[0.78rem] leading-6 text-muted transition-colors hover:bg-cream-100 hover:text-navy-900"
+                    className="flex gap-2 rounded-lg px-2 py-1.5 text-[0.78rem] leading-6 text-muted transition-colors:hover:bg-cream-100:hover:text-navy-900"
                   >
                     <span className="font-mono text-[0.7rem] text-gold-600">{index + 1}.</span>
                     {localized(section.title, locale)}
@@ -85,27 +87,61 @@ export default async function PrivacyPage() {
               </p>
               {hasContact ? (
                 <div className="mt-4 flex flex-wrap gap-3 text-[0.82rem]">
-                  {settings.contactEmail ? (
+                  {effectiveEmail ? (
                     <a
-                      href={`mailto:${settings.contactEmail}`}
+                      href={`mailto:${effectiveEmail}`}
                       className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span dir="ltr">{settings.contactEmail}</span>
+                      <span dir="ltr">{effectiveEmail}</span>
                     </a>
                   ) : null}
-                  {settings.contactPhone ? (
+                  {effectivePhone ? (
                     <a
-                      href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`}
+                      href={`tel:${effectivePhone.replace(/[^\d+]/g, "")}`}
                       className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
                       dir="ltr"
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                      {settings.contactPhone}
+                      {effectivePhone}
                     </a>
                   ) : null}
                 </div>
               ) : null}
+
+              {/* Data deletion request section */}
+              <div className="mt-6 p-4 bg-cream-100 rounded border border-border">
+                <h3 className="text-[0.85rem] font-bold text-navy-900 mb-3">
+                  {locale === "ar" ? "طلب حذف البيانات" : "Data deletion request"}
+                </h3>
+                <p className="text-[0.78rem] leading-relaxed text-muted mb-3">
+                  {locale === "ar"
+                    ? "يمكنك طلب حذف بياناتك الشخصية المرتبطة بالتسجيل بالمراسلة على البريد الإلكتروني"
+                    : "You can request deletion of your personal data associated with registration by emailing:"}
+                </p>
+                {effectiveEmail ? (
+                  <a
+                    href={`mailto:${effectiveEmail}?subject=طلب حذف بياناتي - منتدى مكة للإعاشة`}
+                    className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{locale === "ar" ? "البريد الإلكتروني" : "Email"}</span>
+                  </a>
+                ) : (
+                  <span className="text-[0.78rem] text-muted-soft">
+                    {locale === "ar"
+                      ? "لن يتم عرض عنوان البريد الإلكتروني حتى تتم الموافقة عليه"
+                      : "Email will be displayed once approved"}
+                  </span>
+                )}
+                <p className="mt-3 text-[0.75rem] text-muted-soft small">
+                  {locale === "ar"
+                    ? "سيتم حذف بياناتك خلال 30 يوماً من تاريخ الطلب"
+                    : "Your data will be deleted within 30 days of the request"}
+                </p>
+              </div>
             </div>
 
             <Link

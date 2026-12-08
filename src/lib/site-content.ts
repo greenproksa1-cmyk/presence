@@ -1,33 +1,33 @@
 import { prisma } from "@/lib/db";
 import type { EventSettingsView, Locale, SiteContent } from "@/lib/types";
+import { EVENT_END, EVENT_START, EVENT_TIMEZONE, event } from "@/config/event";
 
-export { EventSettingsView };
+export { EventSettingsView, EVENT_TIMEZONE };
 
 /**
  * Official, editable site content.
  *
- * This is the seed/default copy supplied for the forum. It contains no
- * invented statistics, speakers or claims; the admin panel can replace every
- * string, image and link. If the database is temporarily unreachable the
- * public marketing pages still render from these defaults — registration and
- * all attendee data always require the database.
+ * Event identity (name, date, venue, city, support contact and map link) comes
+ * exclusively from `src/config/event.ts`. The remaining copy is seeded here and
+ * can be edited by an administrator. If the database is temporarily
+ * unreachable the public marketing pages still render from these defaults —
+ * registration and attendee data always require the database.
  */
 
-export const EVENT_DATE_FALLBACK = new Date("2027-01-10T00:00:00+03:00");
-export const EVENT_TIMEZONE = "Asia/Riyadh";
+export const EVENT_DATE_FALLBACK = EVENT_START;
+export const EVENT_DATE_END = EVENT_END;
 
-export const DEFAULT_MAP_URL =
-  "https://www.google.com/maps/search/?api=1&query=Hilton+Makkah+Convention+Hall";
+export const DEFAULT_MAP_URL = event.mapUrl;
 
 export const DEFAULT_CONTENT: SiteContent = {
   brand: {
     name: {
-      ar: "منتدى مكة الغذائي للإعاشة والتموين",
-      en: "Makkah Food Catering & Supply Forum",
+      ar: event.nameAr,
+      en: event.nameEn,
     },
     shortName: {
-      ar: "منتدى مكة الغذائي",
-      en: "Makkah Food Forum",
+      ar: event.shortNameAr,
+      en: event.shortNameEn,
     },
     tagline: {
       ar: "الإعاشة · التموين · الضيافة",
@@ -99,12 +99,12 @@ export const DEFAULT_CONTENT: SiteContent = {
       en: "Announced event date",
     },
     venueName: {
-      ar: "قاعة هيلتون للمؤتمرات",
-      en: "Hilton Conference Hall",
+      ar: event.venueAr,
+      en: event.venueEn,
     },
     venueAddress: {
-      ar: "المنطقة المركزية بجوار الحرم المكي، مكة المكرمة، المملكة العربية السعودية",
-      en: "Central area next to the Grand Mosque, Makkah, Saudi Arabia",
+      ar: `المنطقة المركزية، ${event.cityAr}، ${event.countryAr}`,
+      en: `Central area, ${event.cityEn}, ${event.countryEn}`,
     },
     participationLabel: { ar: "نوع المشاركة", en: "Participation" },
     participationValue: { ar: "حضور مجاني", en: "Free attendance" },
@@ -325,12 +325,12 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   seo: {
     title: {
-      ar: "منتدى مكة الغذائي للإعاشة والتموين | 10 يناير 2027",
-      en: "Makkah Food Catering & Supply Forum | 10 January 2027",
+      ar: `${event.nameAr} | ${event.displayDateAr}`,
+      en: `${event.nameEn} | ${event.displayDateEn}`,
     },
     description: {
-      ar: "سجّل مجانًا لحضور منتدى مكة الغذائي للإعاشة والتموين في قاعة هيلتون للمؤتمرات، مكة المكرمة، 10 يناير 2027. تذكرة إلكترونية فورية مع رمز QR.",
-      en: "Register free for Makkah Food Catering & Supply Forum at Hilton Conference Hall, Makkah, on 10 January 2027. Instant e-ticket with a QR code.",
+      ar: `سجّل مجانًا لحضور ${event.nameAr} في ${event.venueAr}، ${event.cityAr}، ${event.displayDateAr}. تذكرة إلكترونية فورية مع رمز QR.`,
+      en: `Register free for ${event.nameEn} at ${event.venueEn}, ${event.cityEn}, on ${event.displayDateEn}. Instant e-ticket with a QR code.`,
     },
   },
 };
@@ -338,13 +338,13 @@ export const DEFAULT_CONTENT: SiteContent = {
 export const DEFAULT_SETTINGS: EventSettingsView = {
   id: "main",
   eventDate: EVENT_DATE_FALLBACK,
-  logoUrl: "/brand/logo-mark.svg",
+  logoUrl: "/logo.svg",
   heroImageUrl: "/images/hero.jpg",
   aboutImageUrl: "/images/about.jpg",
   venueImageUrl: "/images/venue.jpg",
   mapUrl: DEFAULT_MAP_URL,
-  contactEmail: "",
-  contactPhone: "",
+  contactEmail: event.supportEmail,
+  contactPhone: event.supportPhone,
   whatsappNumber: "",
   socialX: "",
   socialInstagram: "",
@@ -399,14 +399,15 @@ export async function getEventSettings(): Promise<EventSettingsView> {
     if (!row) return DEFAULT_SETTINGS;
     return {
       id: row.id,
-      eventDate: row.eventDate,
-      logoUrl: row.logoUrl,
+      // Event date is owned by `src/config/event.ts`, not the database.
+      eventDate: EVENT_DATE_FALLBACK,
+      logoUrl: row.logoUrl || DEFAULT_SETTINGS.logoUrl,
       heroImageUrl: row.heroImageUrl,
       aboutImageUrl: row.aboutImageUrl,
       venueImageUrl: row.venueImageUrl,
-      mapUrl: row.mapUrl,
-      contactEmail: row.contactEmail,
-      contactPhone: row.contactPhone,
+      mapUrl: row.mapUrl || DEFAULT_MAP_URL,
+      contactEmail: row.contactEmail || event.supportEmail,
+      contactPhone: row.contactPhone || event.supportPhone,
       whatsappNumber: row.whatsappNumber,
       socialX: row.socialX,
       socialInstagram: row.socialInstagram,
@@ -428,24 +429,62 @@ export async function getEventSettings(): Promise<EventSettingsView> {
   }
 }
 
-export function formatEventDate(locale: Locale, date: Date = EVENT_DATE_FALLBACK): string {
-  return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA" : "en-GB", {
+function gregorian(locale: Locale): Intl.DateTimeFormatOptions {
+  return {
+    calendar: "gregory",
+    numberingSystem: "latn",
+    timeZone: EVENT_TIMEZONE,
+  };
+}
+
+const isSameDay = (a: Date, b: Date): boolean =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: EVENT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(a) ===
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: EVENT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(b);
+
+/**
+ * Formats the configured event window. When `startDate` and `endDate` fall on
+ * different days the range is rendered (e.g. 10–12 January 2027), so changing
+ * the config is enough to update every page, ticket and email.
+ */
+export function formatEventDate(locale: Locale, _date?: Date): string {
+  const start = EVENT_DATE_FALLBACK;
+  const end = EVENT_DATE_END;
+  const tag = locale === "ar" ? "ar-SA" : "en-GB";
+
+  if (!isSameDay(start, end)) {
+    return new Intl.DateTimeFormat(tag, {
+      ...gregorian(locale),
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).formatRange(start, end);
+  }
+
+  return new Intl.DateTimeFormat(tag, {
+    ...gregorian(locale),
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-    timeZone: EVENT_TIMEZONE,
-  }).format(date);
+  }).format(start);
 }
 
-export function formatEventDateCompact(
-  locale: Locale,
-  date: Date = EVENT_DATE_FALLBACK,
-): string {
+export function formatEventDateCompact(locale: Locale, date: Date = EVENT_DATE_FALLBACK): string {
   return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA" : "en-GB", {
+    ...gregorian(locale),
     day: "2-digit",
     month: "long",
     year: "numeric",
-    timeZone: EVENT_TIMEZONE,
   }).format(date);
 }
+
