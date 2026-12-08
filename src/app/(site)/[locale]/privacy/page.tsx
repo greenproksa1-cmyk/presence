@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { getDictionary, localized } from "@/i18n";
@@ -53,7 +52,7 @@ export default async function PrivacyPage() {
                 <li key={section.title.en}>
                   <a
                     href={`#section-${index + 1}`}
-                    className="flex gap-2 rounded-lg px-2 py-1.5 text-[0.78rem] leading-6 text-muted transition-colors:hover:bg-cream-100:hover:text-navy-900"
+                    className="flex gap-2 rounded-lg px-2 py-1.5 text-[0.78rem] leading-6 text-muted transition-colors hover:bg-cream-100 hover:text-navy-900"
                   >
                     <span className="font-mono text-[0.7rem] text-gold-600">{index + 1}.</span>
                     {localized(section.title, locale)}
@@ -99,7 +98,7 @@ export default async function PrivacyPage() {
                   {effectivePhone ? (
                     <a
                       href={`tel:${effectivePhone.replace(/[^\d+]/g, "")}`}
-                      className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
+                      className="text-[0.82rem] transition-colors hover:bg-cream-100 hover:text-navy-900"
                       dir="ltr"
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />

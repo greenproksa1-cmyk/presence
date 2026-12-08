@@ -1,6 +1,7 @@
 "use server";
 
 import { PrismaClient } from "@prisma/client";
+import * as readline from "readline";
 
 const prisma = new PrismaClient();
 
@@ -77,26 +78,12 @@ async function main() {
     email: reg.email || "unknown@unknown",
     phone: reg.phone || "unknown",
     createdAt: reg.createdAt,
-  }) as any);
+  }));
 
   console.log(`Total registrations in DB: ${allRegs.length}`);
   console.log(`Test registrations found: ${testRegs.length}\n`);
 
   // Show details of test registrations
-  if (testRegs.length > 0) {
-    console.log("Test registrations to be deleted:\n");
-    testRegs.forEach((reg, i) => {
-      const dateStr = reg.createdAt ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(reg.createdAt) : "unknown";
-      console.log(`${i + 1}. ID: ${reg.id}`);
-      console.log(`   Name: ${reg.fullName}`);
-      console.log(`   Email: ${reg.email}`);
-      console.log(`   Phone: ${reg.phone}`);
-      console.log(`   Registered: ${dateStr}`);
-      console.log();
-    });
-  }
-
-  // Ask for confirmation
   if (testRegs.length === 0) {
     console.log("No test registrations found. Nothing to delete.\n");
     await prisma.$disconnect();
@@ -104,20 +91,20 @@ async function main() {
   }
 
   // Ask for confirmation
-  const readline = require('readline').createInterface({
+  console.log("⚠️  Type 'YES, DELETE TESTS' to confirm deletion, or any other key to cancel:");
+
+  const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
   });
 
-  console.log("⚠️  Type 'YES, DELETE TESTS' to confirm deletion, or any other key to cancel:");
-
   const confirmation = await new Promise<string>((resolve) => {
-    readline.question("", (answer: string) => {
+    rl.question("", (answer: string) => {
       resolve(answer);
     });
   });
 
-  readline.close();
+  rl.close();
 
   if (confirmation !== "YES, DELETE TESTS") {
     console.log("Deletion cancelled. No registrations were deleted.\n");
@@ -136,7 +123,7 @@ async function main() {
           where: { id: reg.ticket.id },
         });
         console.log(`  Deleted ticket: ${reg.ticket.id}`);
-      } catch (e) {
+      } catch (_ticketError) {
         console.log(`  Ticket ${reg.ticket.id} not found, skipping.`);
       }
     }
@@ -158,10 +145,7 @@ async function main() {
 }
 
 main()
-  .catch((e) => {
-    console.error("Error:", e);
+  .catch((error) => {
+    console.error("Error:", error);
     process.exit(1);
-  })
-  .finally(() => {
-    prisma.$disconnect();
   });

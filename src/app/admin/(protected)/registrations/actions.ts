@@ -37,7 +37,9 @@ export async function exportRegistrationsAction(formData: FormData): Promise<voi
   "use server";
   const locale = await getLocale();
 
-  const where: any = {};
+  // Use typed where object instead of any
+  const where: { status?: "CONFIRMED" | "CANCELLED"; } = {};
+
   const status = formData.get("status") as string | null;
   if (status && status !== "all") {
     where.status = status === "confirmed" ? "CONFIRMED" : "CANCELLED";
@@ -68,9 +70,8 @@ export async function exportRegistrationsAction(formData: FormData): Promise<voi
   URL.revokeObjectURL(csvUrl);
 
   // Trigger Excel download
-  const excelUrl = URL.createObjectURL(
-    excelBlob as unknown as Blob,
-  );
+  const excelBlobData = excelBlob.blob;
+  const excelUrl = URL.createObjectURL(excelBlobData);
   const excelA = document.createElement("a");
   excelA.href = excelUrl;
   excelA.download = `registrations-${new Date().toISOString().split("T")[0]}.xlsx`;

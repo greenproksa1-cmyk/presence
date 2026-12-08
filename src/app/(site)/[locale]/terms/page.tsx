@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { getLocale } from "@/i18n/server";
 import { PageHero } from "@/components/site/page-hero";
 import { cn } from "@/lib/format";
 import { buttonVariants } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
   return {
     title: "الأحكام والشروط / Terms & Conditions",
     description: "أحكام وشروط استخدام منتدى مكة للإعاشة والتموين الغذائي 2027",
@@ -17,7 +15,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TermsPage() {
   "use server";
-  const locale = await getLocale();
 
   // Arabic terms content
   const arTerms = {
@@ -63,6 +60,7 @@ export default async function TermsPage() {
     copytext: "© 2027 Makkah Catering & Food Forum. All rights reserved.",
   };
 
+  const locale = "ar";
   const terms = locale === "ar" ? arTerms : enTerms;
 
   return (
@@ -76,12 +74,11 @@ export default async function TermsPage() {
         currentLabel="الأحكام والشروط"
       >
         <p className="mt-4 text-[0.72rem] text-muted-soft">
-          {terms.lastUpdated}: {new Date().toLocaleDateString(locale, {
+          {terms.lastUpdated}: {new Date().toLocaleDateString("ar", {
             year: "numeric",
             month: "long",
             day: "numeric",
-          })}
-        </p>
+          })}</p>
       </PageHero>
 
       <section className="section-pad bg-white">

@@ -9,6 +9,7 @@ export interface Dictionary {
     event: string;
     register: string;
     privacy: string;
+    terms: string;
     admin: string;
     dashboard: string;
     registrations: string;
@@ -375,6 +376,7 @@ const ar: Dictionary = {
     event: "معلومات الفعالية",
     register: "التسجيل",
     privacy: "سياسة الخصوصية",
+    terms: "الأحكام والشروط",
     admin: "لوحة التحكم",
     dashboard: "النظرة العامة",
     registrations: "التسجيلات",
@@ -756,6 +758,7 @@ const en: Dictionary = {
     event: "Event details",
     register: "Register",
     privacy: "Privacy policy",
+    terms: "Terms & Conditions",
     admin: "Admin",
     dashboard: "Dashboard",
     registrations: "Registrations",
