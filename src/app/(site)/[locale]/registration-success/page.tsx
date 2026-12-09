@@ -64,19 +64,24 @@ export default async function RegistrationSuccessPage() {
   });
 
   return (
-    <section className="container-page space-y-5 py-8 sm:py-12">
-      <header className="mx-auto max-w-2xl text-center">
-        <span className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-          <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
-        </span>
-        <h1 className="text-2xl font-bold text-navy-950 sm:text-3xl">{dict.success.title}</h1>
-        <p className="mt-2 text-sm leading-7 text-muted">{dict.success.description}</p>
-        <p className="mt-3 inline-block rounded-md bg-cream-200 px-2.5 py-1 font-mono text-[0.8rem] font-bold text-navy-900" dir="ltr">
-          {ticket.registration.registrationNumber}
-        </p>
+    <section className="bg-cream-100 pb-14">
+      <header className="relative overflow-hidden bg-navy-950 px-4 pb-24 pt-10 text-center text-white sm:pt-14">
+        <div className="pointer-events-none absolute inset-0 pattern-dark opacity-60" />
+        <div className="pointer-events-none absolute -top-32 end-[-8%] h-80 w-80 rounded-full bg-gold-500/10 blur-3xl" />
+        <div className="relative mx-auto max-w-2xl">
+          <span className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-300/30">
+            <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+          </span>
+          <h1 className="text-[1.8rem] font-bold text-white sm:text-[2.3rem]">{dict.success.title}</h1>
+          <p className="mx-auto mt-2 max-w-lg text-[0.92rem] leading-7 text-white/70">{dict.success.description}</p>
+          <p className="mt-4 inline-block rounded-lg border border-gold-300/40 bg-gold-300/10 px-3 py-1.5 font-mono text-[0.85rem] font-bold text-gold-200" dir="ltr">
+            {ticket.registration.registrationNumber}
+          </p>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500" aria-hidden="true" />
       </header>
 
-      <div className="mx-auto max-w-2xl space-y-4">
+      <div className="relative mx-auto -mt-16 max-w-2xl space-y-4 px-4">
         <TicketCard
           view={ticket}
           settings={settings}

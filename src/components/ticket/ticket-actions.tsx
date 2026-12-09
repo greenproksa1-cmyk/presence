@@ -115,7 +115,7 @@ export function TicketActions({
   }
 
   return (
-    <div className="no-print flex flex-wrap gap-2.5 border-t border-border bg-cream-50 p-4 sm:p-5">
+    <div className="no-print grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap [&>*]:w-full [&>*]:px-3 sm:[&>*]:w-auto sm:[&>*]:px-5 border-t border-border bg-cream-50 p-4 sm:p-5">
       <Button type="button" variant="gold" onClick={downloadPdf} disabled={busy} className="gap-2">
         {busy ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

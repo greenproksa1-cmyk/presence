@@ -23,7 +23,7 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-cream-100/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b-2 border-gold-400 bg-white/95 shadow-[0_8px_30px_-18px_rgba(22,34,74,0.35)] backdrop-blur-md">
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
         <Link
           href="/"

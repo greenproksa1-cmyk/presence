@@ -3,6 +3,7 @@ import { getDictionary, localized } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { getEventSettings, formatEventDate, EVENT_TIMEZONE } from "@/lib/site-content";
 import { getSiteUrl } from "@/lib/crypto";
+import { StepsSection } from "@/components/site/steps-section";
 import { Hero } from "@/components/site/hero";
 import { AboutSection } from "@/components/site/about-section";
 import { EventSection } from "@/components/site/event-section";
@@ -73,6 +74,7 @@ export default async function HomePage() {
         }}
       />
       <Hero settings={settings} locale={locale} dict={dict} />
+      <StepsSection locale={locale} />
       <AboutSection settings={settings} locale={locale} dict={dict} />
       <EventSection settings={settings} locale={locale} dict={dict} />
       <AudienceSection settings={settings} locale={locale} dict={dict} />
