@@ -8,7 +8,10 @@ export const prisma =
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+// Always reuse one client per serverless instance. Without this, every
+// production invocation opened a fresh pool and Supabase ran out of
+// connections, which looked like random hangs and dead buttons.
+globalForPrisma.prisma = prisma;
 
 export function isDatabaseUnavailable(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;

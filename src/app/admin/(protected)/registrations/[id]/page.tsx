@@ -10,7 +10,7 @@ import { decryptTicketToken, ticketUrl } from "@/lib/crypto";
 import { formatEventDate } from "@/lib/site-content";
 import { Badge, Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { cancelRegistrationAction } from "../actions";
+import { cancelRegistrationAction, resendTicketEmailAction } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -148,10 +148,24 @@ export default async function RegistrationDetailsPage({
                 <Badge tone={log.status === "SENT" ? "success" : log.status === "FAILED" ? "danger" : "neutral"}>
                   {log.status}
                 </Badge>
+                {log.error ? (
+                  <span className="w-full break-all text-[0.68rem] text-red-700" dir="ltr">
+                    {log.error}
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
         )}
+        {rawToken && !cancelled ? (
+          <form action={resendTicketEmailAction} className="mt-3">
+            <input type="hidden" name="id" value={registration.id} />
+            <Button type="submit" variant="outline" size="sm" className="gap-1.5">
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              {locale === "ar" ? "إعادة إرسال التذكرة بالإيميل" : "Resend ticket email"}
+            </Button>
+          </form>
+        ) : null}
         {rawToken ? (
           <p className="mt-3 break-all text-[0.68rem] text-muted-soft" dir="ltr">
             {ticketUrl(rawToken)}

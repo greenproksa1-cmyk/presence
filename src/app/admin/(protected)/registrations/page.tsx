@@ -60,6 +60,7 @@ export default async function AdminRegistrationsPage({
 
   let rows: RegistrationRow[] = [];
   let count = 0;
+  let loadFailed = false;
   try {
     [rows, count] = await Promise.all([
       prisma.registration.findMany({
@@ -75,6 +76,7 @@ export default async function AdminRegistrationsPage({
       prisma.registration.count({ where }),
     ]);
   } catch (error) {
+    loadFailed = true;
     console.error("[admin/registrations] query failed", error);
   }
 
@@ -111,6 +113,19 @@ export default async function AdminRegistrationsPage({
           </Button>
         </div>
       </header>
+
+      {loadFailed ? (
+        <Card className="border-red-200 bg-red-50 p-4">
+          <p className="text-sm font-semibold text-red-800">
+            {locale === "ar"
+              ? "تعذّر تحميل المسجلين الآن بسبب مشكلة اتصال مؤقتة. البيانات موجودة ولم تُفقد."
+              : "Registrations could not be loaded right now because of a temporary connection problem. The data is safe."}
+          </p>
+          <Button asChild variant="outline" size="sm" className="mt-3">
+            <a href="/admin/registrations">{locale === "ar" ? "إعادة المحاولة" : "Retry"}</a>
+          </Button>
+        </Card>
+      ) : null}
 
       <Card className="p-3 sm:p-4">
         <form method="get" action="/admin/registrations" className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_12rem_auto]">
@@ -201,7 +216,7 @@ export default async function AdminRegistrationsPage({
                       ) : (
                         <span className="inline-flex items-center gap-1 text-[0.72rem] text-muted-soft">
                           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                          â€”
+                          —
                         </span>
                       )}
                     </td>

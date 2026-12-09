@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { createHmac } from "node:crypto";
 import { redirect } from "next/navigation";
@@ -85,7 +86,9 @@ export async function createSession(
     .catch(() => {});
 }
 
-export const getAuth = async (): Promise<AuthContext> => {
+// Deduped per request: the admin layout and page both need the session, and
+// each read is a database round trip.
+export const getAuth = cache(async (): Promise<AuthContext> => {
   const jar = await cookies();
   const cookie = jar.get(SESSION_COOKIE)?.value;
   if (!cookie) return { user: null, sessionId: null, unavailable: false };
@@ -153,7 +156,7 @@ export const getAuth = async (): Promise<AuthContext> => {
   }
 
   return { user: null, sessionId: null, unavailable: false };
-}
+});
 
 export async function requireAdmin(): Promise<AuthUser> {
   const auth = await getAuth();

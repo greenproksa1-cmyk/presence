@@ -39,6 +39,7 @@ export default async function AdminDashboardPage() {
   } catch (error) {
     console.error("[admin/dashboard] query failed", error);
   }
+  const loadFailed = data === null;
 
   const total = data?.total ?? 0;
   const checkedIn = data?.checkedIn ?? 0;
@@ -87,6 +88,19 @@ export default async function AdminDashboardPage() {
           </Button>
         </div>
       </header>
+
+      {loadFailed ? (
+        <Card className="border-red-200 bg-red-50 p-4">
+          <p className="text-sm font-semibold text-red-800">
+            {locale === "ar"
+              ? "تعذّر تحميل الأرقام الآن بسبب مشكلة اتصال مؤقتة. البيانات موجودة ولم تُفقد، حدّث الصفحة بعد قليل."
+              : "Figures could not be loaded right now because of a temporary connection problem. The data is safe; refresh in a moment."}
+          </p>
+          <Button asChild variant="outline" size="sm" className="mt-3">
+            <a href="/admin/dashboard">{locale === "ar" ? "إعادة المحاولة" : "Retry"}</a>
+          </Button>
+        </Card>
+      ) : null}
 
       {!data ? (
         <Card className="border-red-200 bg-red-50 p-5 text-sm text-red-700">

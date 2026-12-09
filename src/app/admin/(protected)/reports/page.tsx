@@ -47,7 +47,7 @@ export default async function AdminReportsPage() {
     ).sort((a, b) => b.count - a.count);
     byCountry = toBuckets(
       countryRows.map((row) => ({ key: row.countryCode, count: row._count._all })),
-      "â€”",
+      "—",
     ).sort((a, b) => b.count - a.count);
 
     const perDay = new Map<string, number>();
