@@ -52,8 +52,8 @@ export const DEFAULT_CONTENT: SiteContent = {
   about: {
     title: { ar: "عن المنتدى", en: "About the forum" },
     lead: {
-      ar: "منتدى مكة الغذائي للإعاشة والتموين منصة متخصصة تجمع أطراف قطاع الإعاشة والتموين والضيافة في مكان واحد، بما يخدم بيئة الأعمال ويسهّل الوصول إلى الفرص والشراكات.",
-      en: "Makkah Food Catering & Supply Forum is a specialised platform bringing the catering, supply and hospitality ecosystem together in one place — supporting the business environment and making opportunities and partnerships easier to reach.",
+      ar: "منتدى مكة للإعاشة والتموين الغذائي منصة متخصصة تجمع أطراف قطاع الإعاشة والتموين والضيافة في مكان واحد، بما يخدم بيئة الأعمال ويسهّل الوصول إلى الفرص والشراكات.",
+      en: "Makkah Food Catering and Supply Forum is a specialised platform bringing the catering, supply and hospitality ecosystem together in one place — supporting the business environment and making opportunities and partnerships easier to reach.",
     },
     paragraphs: {
       ar: [
@@ -209,8 +209,8 @@ export const DEFAULT_CONTENT: SiteContent = {
   privacy: {
     title: { ar: "سياسة الخصوصية", en: "Privacy policy" },
     intro: {
-      ar: "نلتزم في منصة منتدى مكة الغذائي للإعاشة والتموين بحماية بياناتك الشخصية ومعالجتها بشفافية، وفق ما ينطبق من أحكام نظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL).",
-      en: "The Makkah Food Catering & Supply Forum platform is committed to protecting your personal data and processing it transparently, in line with the applicable provisions of Saudi Arabia's Personal Data Protection Law (PDPL).",
+      ar: "نلتزم في منصة منتدى مكة للإعاشة والتموين الغذائي بحماية بياناتك الشخصية ومعالجتها بشفافية، وفق ما ينطبق من أحكام نظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL).",
+      en: "The Makkah Food Catering and Supply Forum platform is committed to protecting your personal data and processing it transparently, in line with the applicable provisions of Saudi Arabia's Personal Data Protection Law (PDPL).",
     },
     sections: [
       {
@@ -315,8 +315,8 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   footer: {
     note: {
-      ar: "منصة التسجيل الرسمية لمنتدى مكة الغذائي للإعاشة والتموين.",
-      en: "The official registration platform for Makkah Food Catering & Supply Forum.",
+      ar: "منصة التسجيل الرسمية لمنتدى مكة للإعاشة والتموين الغذائي.",
+      en: "The official registration platform for Makkah Food Catering and Supply Forum.",
     },
     accessNote: {
       ar: "تذكرة إلكترونية فريدة مع رمز QR تُتحقق عند بوابة المنتدى.",
@@ -335,10 +335,18 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
 };
 
+export const DEFAULT_LOGO_URL = "/brand/logo-mark.png";
+
+/** Old defaults pointed at files that no longer exist or at the placeholder mark. */
+function normalizeLogoUrl(value: string | null | undefined): string {
+  if (!value || value === "/logo.svg" || value === "/brand/logo-mark.svg") return DEFAULT_LOGO_URL;
+  return value;
+}
+
 export const DEFAULT_SETTINGS: EventSettingsView = {
   id: "main",
   eventDate: EVENT_DATE_FALLBACK,
-  logoUrl: "/logo.svg",
+  logoUrl: DEFAULT_LOGO_URL,
   heroImageUrl: "/images/hero.jpg",
   aboutImageUrl: "/images/about.jpg",
   venueImageUrl: "/images/venue.jpg",
@@ -401,7 +409,7 @@ export async function getEventSettings(): Promise<EventSettingsView> {
       id: row.id,
       // Event date is owned by `src/config/event.ts`, not the database.
       eventDate: EVENT_DATE_FALLBACK,
-      logoUrl: row.logoUrl || DEFAULT_SETTINGS.logoUrl,
+      logoUrl: normalizeLogoUrl(row.logoUrl),
       heroImageUrl: row.heroImageUrl,
       aboutImageUrl: row.aboutImageUrl,
       venueImageUrl: row.venueImageUrl,
@@ -453,7 +461,7 @@ const isSameDay = (a: Date, b: Date): boolean =>
 
 /**
  * Formats the configured event window. When `startDate` and `endDate` fall on
- * different days the range is rendered (e.g. 10–12 January 2027), so changing
+ * different days the range is rendered (e.g. 10–12 January), so changing
  * the config is enough to update every page, ticket and email.
  */
 export function formatEventDate(locale: Locale, _date?: Date): string {

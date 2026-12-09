@@ -150,8 +150,8 @@ export function shareMessage(
   const settings = getEventSettings();
   void settings;
   return locale === "ar"
-    ? `تذكرة ${fullName} (${registrationNumber}) لحضور منتدى مكة الغذائي للإعاشة والتموين: ${link}`
-    : `${fullName}'s ticket (${registrationNumber}) for Makkah Food Catering & Supply Forum: ${link}`;
+    ? `تذكرة ${fullName} (${registrationNumber}) لحضور منتدى مكة للإعاشة والتموين الغذائي: ${link}`
+    : `${fullName}'s ticket (${registrationNumber}) for Makkah Food Catering and Supply Forum: ${link}`;
 }
 
 /** Kept for the admin UI: shows whether the integration can actually send. */
