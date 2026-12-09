@@ -100,6 +100,8 @@ export default async function RegistrationSuccessPage() {
             pdfError: dict.ticket.pdfError,
             shareWhatsApp: dict.ticket.shareWhatsApp,
             pdfFileName: dict.ticket.pdfFileName,
+            downloadImage: dict.ticket.downloadImage,
+            imageFileName: dict.ticket.imageFileName,
           }}
         />
 

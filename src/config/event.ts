@@ -1,8 +1,9 @@
 /**
  * Single source of truth for event information.
  *
- * DATE: The forum runs 10–12 January 2027 (2–4 Shaaban 1448),
- * matching expomakkah.com. Change ONLY startDate/endDate/displayDate*
+ * DATE: One day, Sunday 10 January 2027 (owner-confirmed Dec 9, 2026).
+ * NOTE: expomakkah.com still says 10–12 January and must be corrected.
+ * Change ONLY startDate/endDate/displayDate*
  * here and every page, ticket, email, calendar file, metadata and JSON-LD
  * updates automatically.
  *
@@ -14,20 +15,20 @@
  */
 export const event = {
   nameAr: "منتدى مكة للإعاشة والتموين الغذائي 2027",
-  nameEn: "Makkah Catering & Food Forum 2027",
+  nameEn: "Makkah Food Catering and Supply Forum 2027",
   shortNameAr: "منتدى مكة للإعاشة والتموين",
-  shortNameEn: "Makkah Catering & Food Forum",
+  shortNameEn: "Makkah Food Catering and Supply Forum",
   venueAr: "هيلتون مكة للمؤتمرات",
   venueEn: "Hilton Makkah Convention Hall",
   cityAr: "مكة المكرمة",
   cityEn: "Makkah",
   countryAr: "المملكة العربية السعودية",
   countryEn: "Saudi Arabia",
-  /** Forum runs 10–12 January 2027 inclusive. */
+  /** One-day forum: Sunday 10 January 2027. */
   startDate: "2027-01-10T09:00:00+03:00",
-  endDate: "2027-01-12T18:00:00+03:00",
-  displayDateAr: "الأحد 10 – الثلاثاء 12 يناير 2027",
-  displayDateEn: "Sunday 10 – Tuesday 12 January 2027",
+  endDate: "2027-01-10T18:00:00+03:00",
+  displayDateAr: "الأحد 10 يناير 2027",
+  displayDateEn: "Sunday 10 January 2027",
   doorsOpen: "09:00",
   timezone: "Asia/Riyadh",
   mainSiteUrl: "https://expomakkah.com/ar",

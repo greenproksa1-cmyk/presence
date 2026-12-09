@@ -30,7 +30,7 @@ export async function SiteHeader() {
           className="flex min-w-0 items-center gap-3"
           aria-label={brand.name[locale]}
         >
-          <Logo src={settings.logoUrl} size={46} priority />
+          <Logo src={settings.logoUrl} size={48} priority bare />
           <span className="min-w-0">
             <span className="block truncate text-[0.98rem] font-bold leading-tight text-navy-900">
               {brand.shortName[locale]}

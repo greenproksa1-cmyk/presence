@@ -1,5 +1,7 @@
 "use server";
 
+import type { SettingsFormState } from "./state";
+
 import { revalidatePath } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
@@ -8,12 +10,7 @@ import { parseSiteContent } from "@/lib/site-content";
 import { recordAudit } from "@/lib/audit";
 import { getRequestMeta } from "@/lib/request";
 
-export interface SettingsFormState {
-  ok?: boolean;
-  error?: boolean;
-}
 
-export const initialSettingsFormState: SettingsFormState = {};
 
 function text(formData: FormData, key: string, fallback: string): string {
   const value = formData.get(key);
@@ -60,7 +57,7 @@ export async function updateSettingsAction(
 
     const data = {
       eventDate: parseEventDate(String(formData.get("eventDate") ?? ""), new Date()),
-      logoUrl: text(formData, "logoUrl", "/brand/logo-mark.svg"),
+      logoUrl: text(formData, "logoUrl", "/brand/logo-mark.png"),
       heroImageUrl: text(formData, "heroImageUrl", "/images/hero.jpg"),
       aboutImageUrl: text(formData, "aboutImageUrl", "/images/about.jpg"),
       venueImageUrl: text(formData, "venueImageUrl", "/images/venue.jpg"),

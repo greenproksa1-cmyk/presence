@@ -133,6 +133,10 @@ export interface Dictionary {
     pageTitle: string;
     subtitle: string;
     attendee: string;
+    phone: string;
+    email: string;
+    downloadImage: string;
+    imageFileName: string;
     registrationNo: string;
     date: string;
     venue: string;
@@ -440,7 +444,7 @@ const ar: Dictionary = {
   register: {
     title: "التسجيل لحضور المنتدى",
     description:
-      "يسعدنا انضمامكم إلى منتدى مكة الغذائي للإعاشة والتموين. يرجى تعبئة البيانات التالية للحصول على تذكرة الحضور الإلكترونية المجانية.",
+      "يسعدنا انضمامكم إلى منتدى مكة للإعاشة والتموين الغذائي. يرجى تعبئة البيانات التالية للحصول على تذكرة الحضور الإلكترونية المجانية.",
     personalSection: "البيانات الشخصية",
     workSection: "بيانات جهة العمل",
     interestSection: "اهتمامك بالمنتدى",
@@ -501,8 +505,12 @@ const ar: Dictionary = {
   },
   ticket: {
     pageTitle: "تذكرة الحضور",
-    subtitle: "منتدى مكة الغذائي للإعاشة والتموين",
+    subtitle: "منتدى مكة للإعاشة والتموين الغذائي",
     attendee: "اسم الزائر",
+    phone: "رقم الجوال",
+    email: "البريد الإلكتروني",
+    downloadImage: "حفظ التذكرة كصورة",
+    imageFileName: "تذكرة-منتدى-مكة",
     registrationNo: "رقم التسجيل",
     date: "تاريخ المنتدى",
     venue: "مكان الإقامة",
@@ -530,7 +538,7 @@ const ar: Dictionary = {
     freeAttendance: "حضور مجاني",
     scanHint: "عرض الرمز من الشاشة أو نسخة مطبوعة",
     pdfFileName: "تذكرة-منتدى-مكة-الغذائي",
-    shareMessage: "تذكرتي لحضور منتدى مكة الغذائي للإعاشة والتموين",
+    shareMessage: "تذكرتي لحضور منتدى مكة للإعاشة والتموين الغذائي",
   },
   success: {
     title: "تم تسجيلك بنجاح",
@@ -823,7 +831,7 @@ const en: Dictionary = {
   register: {
     title: "Register to attend",
     description:
-      "We are pleased to welcome you to Makkah Food Catering & Supply Forum. Please complete the form below to receive your free e-ticket.",
+      "We are pleased to welcome you to Makkah Food Catering and Supply Forum. Please complete the form below to receive your free e-ticket.",
     personalSection: "Personal details",
     workSection: "Organisation details",
     interestSection: "Your interest",
@@ -889,8 +897,12 @@ const en: Dictionary = {
   },
   ticket: {
     pageTitle: "Attendance ticket",
-    subtitle: "Makkah Food Catering & Supply Forum",
+    subtitle: "Makkah Food Catering and Supply Forum",
     attendee: "Attendee",
+    phone: "Mobile",
+    email: "Email",
+    downloadImage: "Save ticket as image",
+    imageFileName: "makkah-forum-ticket",
     registrationNo: "Registration no.",
     date: "Forum date",
     venue: "Venue",
@@ -921,7 +933,7 @@ const en: Dictionary = {
     freeAttendance: "Free attendance",
     scanHint: "Show the code on screen or on a printed copy",
     pdfFileName: "makkah-food-forum-ticket",
-    shareMessage: "My ticket for Makkah Food Catering & Supply Forum",
+    shareMessage: "My ticket for Makkah Food Catering and Supply Forum",
   },
   success: {
     title: "You are registered",

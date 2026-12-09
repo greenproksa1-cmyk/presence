@@ -13,7 +13,7 @@ export default async function PrivacyPage() {
   const dict = getDictionary(locale);
   const settings = await getEventSettings();
   const privacy = settings.content.privacy;
-  const updated = settings.updatedAt ?? new Date("2026-11-23T00:00:00+03:00");
+  const updated = new Date("2026-12-09T00:00:00+03:00");
 
   // Contact: use database contact details, fallback to env vars
   const dbEmail = settings.contactEmail;

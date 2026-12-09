@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { Check, ChevronLeft, ChevronRight, Clock, Download, Search } from "lucide-react";
 import { getDictionary } from "@/i18n";
@@ -96,12 +96,20 @@ export default async function AdminRegistrationsPage({
           <h1 className="text-2xl font-bold text-navy-950">{dict.admin.registrations.title}</h1>
           <p className="mt-1 text-sm text-muted">{dict.admin.registrations.subtitle}</p>
         </div>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/api/admin/export?type=registrations">
-            <Download className="h-4 w-4" aria-hidden="true" />
-            {dict.admin.registrations.exportCsv}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="gold" size="sm">
+            <a href="/api/admin/export?type=registrations&format=xlsx" download>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {locale === "ar" ? "تصدير Excel" : "Export Excel"}
+            </a>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href="/api/admin/export?type=registrations" download>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {dict.admin.registrations.exportCsv}
+            </a>
+          </Button>
+        </div>
       </header>
 
       <Card className="p-3 sm:p-4">

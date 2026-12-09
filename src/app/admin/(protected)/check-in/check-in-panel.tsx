@@ -7,7 +7,8 @@ import { cn } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { QrScanner } from "@/components/admin/qr-scanner";
-import { checkInAction, initialCheckInState, type CheckInActionState } from "./actions";
+import { checkInAction } from "./actions";
+import { initialCheckInState, type CheckInActionState } from "./state";
 
 export interface CheckInLabels {
   scanTitle: string;

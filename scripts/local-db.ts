@@ -12,7 +12,7 @@ import { PGlite } from "@electric-sql/pglite";
 
 export const LOCAL_DB_DIR = path.join(process.cwd(), ".data", "pglite");
 export const LOCAL_DB_PORT = 55432;
-export const LOCAL_DATABASE_URL = `postgresql://postgres:postgres@127.0.0.1:${LOCAL_DB_PORT}/postgres?schema=public&connection_limit=5`;
+export const LOCAL_DATABASE_URL = `postgresql://postgres:postgres@127.0.0.1:${LOCAL_DB_PORT}/postgres?schema=public&connection_limit=1`;
 
 export async function openLocalDatabase(): Promise<PGlite> {
   const db = await PGlite.create({ dataDir: LOCAL_DB_DIR });

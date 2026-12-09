@@ -1,4 +1,4 @@
-﻿import { Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { requireAdmin } from "@/lib/session";

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: settings.content.seo.title[locale],
     description: settings.content.seo.description[locale],
-    alternates: { canonical: "/" },
+    alternates: { canonical: `/${locale}`, languages: { ar: "/ar", en: "/en" } },
   };
 }
 

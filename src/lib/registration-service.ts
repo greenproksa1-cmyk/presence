@@ -161,6 +161,7 @@ export interface TicketView {
     registrationNumber: string;
     fullName: string;
     email: string;
+    phone: string;
     company: string;
     jobTitle: string;
     city: string;
@@ -184,6 +185,7 @@ export async function getTicketByRawToken(token: string): Promise<TicketView | n
           registrationNumber: true,
           fullName: true,
           email: true,
+          phone: true,
           company: true,
           jobTitle: true,
           city: true,

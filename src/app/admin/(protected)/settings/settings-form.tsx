@@ -4,11 +4,8 @@ import { useActionState } from "react";
 import { AlertCircle, Check, Loader2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
-import {
-  initialSettingsFormState,
-  updateSettingsAction,
-  type SettingsFormState,
-} from "./actions";
+import { updateSettingsAction } from "./actions";
+import { initialSettingsFormState, type SettingsFormState } from "./state";
 
 export interface SettingsValues {
   eventDate: string;

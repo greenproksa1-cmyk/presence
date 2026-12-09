@@ -1,5 +1,7 @@
 "use server";
 
+import type { CheckInActionState } from "./state";
+
 import { requireStaffOrAdmin } from "@/lib/session";
 import {
   checkInByRegistrationNumber,
@@ -10,21 +12,7 @@ import { getRequestMeta } from "@/lib/request";
 import { hashIp } from "@/lib/crypto";
 import type { CheckInState } from "@/lib/types";
 
-export interface CheckInActionState {
-  state: CheckInState | "IDLE";
-  value?: string;
-  message?: string;
-  registration?: {
-    fullName: string;
-    registrationNumber: string;
-    company: string;
-    checkedInAt: string | null;
-  };
-  checkedInAt?: string;
-  operator?: string;
-}
 
-export const initialCheckInState: CheckInActionState = { state: "IDLE" };
 
 export async function checkInAction(
   _previous: CheckInActionState,

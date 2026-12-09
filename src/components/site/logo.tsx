@@ -6,16 +6,19 @@ export function Logo({
   className,
   size = 44,
   priority = false,
+  bare = false,
 }: {
   src: string;
   className?: string;
   size?: number;
   priority?: boolean;
+  bare?: boolean;
 }) {
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream-100 ring-1 ring-border",
+        "relative inline-flex shrink-0 items-center justify-center",
+        !bare && "overflow-hidden rounded-xl bg-cream-100 ring-1 ring-border",
         className,
       )}
       style={{ width: size, height: size }}
@@ -27,7 +30,7 @@ export function Logo({
         height={size}
         unoptimized
         priority={priority}
-        className="h-full w-full object-contain p-1"
+        className={cn("h-full w-full object-contain", !bare && "p-1")}
       />
     </span>
   );

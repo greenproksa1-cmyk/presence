@@ -10,6 +10,7 @@ import type { Metadata, Viewport } from "next";
 import { dir, getDictionary, localized } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { getEventSettings } from "@/lib/site-content";
+import { getSiteUrl } from "@/lib/crypto";
 import { Toaster } from "@/components/ui/toaster";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = localized(content.seo.description, locale);
 
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: {
       default: title,
       template: `%s · ${localized(content.brand.shortName, locale)}`,
@@ -28,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: localized(content.brand.shortName, locale),
     keywords:
       locale === "ar"
-        ? ["منتدى مكة الغذائي", "الإعاشة", "التموين", "الضيافة", "مكة المكرمة"]
-        : ["Makkah Food Forum", "catering", "food supply", "hospitality", "Makkah"],
+        ? ["منتدى مكة للإعاشة والتموين الغذائي", "الإعاشة", "التموين", "الضيافة", "مكة المكرمة"]
+        : ["Makkah Food Catering and Supply Forum", "catering", "food supply", "hospitality", "Makkah"],
     openGraph: {
       title,
       description,
@@ -45,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: ["/og.jpg"],
     },
     icons: {
-      icon: [{ url: "/brand/logo-mark.svg", type: "image/svg+xml" }],
+      icon: [{ url: "/brand/logo-mark.png", type: "image/png" }],
       apple: [{ url: "/brand/logo-mark.png" }],
     },
     robots: { index: true, follow: true },

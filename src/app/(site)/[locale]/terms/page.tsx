@@ -1,3 +1,4 @@
+import { getLocale } from "@/i18n/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -6,10 +7,11 @@ import { cn } from "@/lib/format";
 import { buttonVariants } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   return {
     title: "الأحكام والشروط / Terms & Conditions",
     description: "أحكام وشروط استخدام منتدى مكة للإعاشة والتموين الغذائي 2027",
-    alternates: { canonical: "/terms" },
+    alternates: { canonical: `/${locale}/terms`, languages: { ar: "/ar/terms", en: "/en/terms" } },
   };
 }
 

@@ -32,6 +32,8 @@ export function TicketActions({
     pdfError: string;
     shareWhatsApp: string;
     pdfFileName: string;
+    downloadImage: string;
+    imageFileName: string;
   };
 }) {
   const [copied, setCopied] = useState(false);
@@ -45,6 +47,27 @@ export function TicketActions({
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       toast.error(labels.pdfError);
+    }
+  }
+
+  async function downloadImage() {
+    const element = document.getElementById(cardId);
+    if (!element || busy) return;
+    setBusy(true);
+    try {
+      const { toPng } = await import("html-to-image");
+      const dataUrl = await toPng(element, { pixelRatio: 3, cacheBust: true, backgroundColor: "#ffffff" });
+      const link = document.createElement("a");
+      link.download = `${labels.imageFileName}-${registrationNumber}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error("[ticket] image failed", error);
+      toast.error(labels.pdfError);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -100,6 +123,10 @@ export function TicketActions({
           <Download className="h-4 w-4" aria-hidden="true" />
         )}
         {busy ? labels.generatingPdf : labels.downloadPdf}
+      </Button>
+      <Button type="button" variant="gold" onClick={downloadImage} disabled={busy} className="gap-2">
+        <Download className="h-4 w-4" aria-hidden="true" />
+        {labels.downloadImage}
       </Button>
       <Button type="button" variant="outline" onClick={() => window.print()} className="gap-2">
         <Printer className="h-4 w-4" aria-hidden="true" />

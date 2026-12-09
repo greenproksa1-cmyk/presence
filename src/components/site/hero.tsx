@@ -42,19 +42,18 @@ export function Hero({
             {dict.home.officialPlatform}
           </p>
 
-          <div className="mt-6 flex items-center gap-3">
-            <Logo src={settings.logoUrl} size={58} priority />
-            <div>
-              <p className="text-[0.72rem] font-semibold tracking-[0.12em] text-gold-700 uppercase">
-                {content.brand.tagline.en}
-              </p>
-              <p className="mt-0.5 text-[0.78rem] font-medium text-muted">
-                {content.brand.name[locale]}
-              </p>
-            </div>
+          <div className="mt-7">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-full.png"
+              alt={content.brand.name[locale]}
+              width={945}
+              height={608}
+              className="h-28 w-auto sm:h-32"
+            />
           </div>
 
-          <h1 className="mt-6 text-[2.2rem] leading-[1.28] text-navy-950 sm:text-[2.8rem] lg:text-[3.3rem]">
+          <h1 className="mt-5 text-[2.2rem] leading-[1.28] text-navy-950 sm:text-[2.8rem] lg:text-[3.3rem]">
             <span>{localized(hero.titleBefore, locale)}</span>{" "}
             <span className="relative inline-block text-gold-600">
               {localized(hero.titleHighlight, locale)}

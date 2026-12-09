@@ -18,15 +18,9 @@ import { getClientIp } from "@/lib/request";
 import { turnstileConfigured, verifyTurnstile } from "@/lib/turnstile";
 import { setRecentTicket } from "@/lib/recent-ticket";
 import { recordAudit } from "@/lib/audit";
+import { event } from "@/config/event";
 
-export interface RegistrationActionState {
-  ok: boolean;
-  fieldErrors?: Record<string, string>;
-  formError?: string;
-  code?: "duplicate" | "rate_limited" | "captcha" | "system" | "invalid";
-}
-
-export const initialRegistrationState: RegistrationActionState = { ok: false };
+import type { RegistrationActionState } from "@/lib/registration-state";
 
 const MIN_FORM_SECONDS = 2;
 
@@ -158,5 +152,5 @@ export async function registerAction(
     createdAt: Date.now(),
   });
 
-  redirect("/registration-success");
+  redirect(`${event.basePath === "/" ? "" : event.basePath}/${locale}/registration-success`);
 }

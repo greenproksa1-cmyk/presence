@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: locale === "ar" ? "عن المنتدى" : "About the forum",
     description: about.lead[locale],
-    alternates: { canonical: "/about" },
+    alternates: { canonical: `/${locale}/about`, languages: { ar: "/ar/about", en: "/en/about" } },
   };
 }
 

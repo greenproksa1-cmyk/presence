@@ -3,11 +3,8 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, LockKeyhole, ShieldCheck, Ticket } from "lucide-react";
-import {
-  initialRegistrationState,
-  registerAction,
-  type RegistrationActionState,
-} from "@/app/(site)/register/actions";
+import { registerAction } from "@/app/(site)/[locale]/register/actions";
+import { initialRegistrationState, type RegistrationActionState } from "@/lib/registration-state";
 import type { Dictionary } from "@/i18n/dictionary";
 import type { CountryOption } from "@/lib/countries";
 import type { Locale, OrganizationTypeKey } from "@/lib/types";
