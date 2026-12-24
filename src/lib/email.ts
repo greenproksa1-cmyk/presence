@@ -43,7 +43,6 @@ function buildEmailHtml(options: {
   logoUrl: string;
   brandName: string;
   entryNote: string;
-  eventNameEn: string;
 }): string {
   const ar = options.locale === "ar";
   const dir = ar ? "rtl" : "ltr";
@@ -56,6 +55,7 @@ function buildEmailHtml(options: {
         venue: "مكان الإقامة",
         registration: "رقم التسجيل",
         button: "عرض التذكرة وتحميلها",
+        eyebrow: "تذكرة حضور الزائر",
         qr: "امسح رمز QR عند بوابة المنتدى",
         footer: "هذه رسالة آلية من منصة التسجيل. يرجى عدم الرد عليها.",
         note: options.entryNote,
@@ -68,6 +68,7 @@ function buildEmailHtml(options: {
         venue: "Venue",
         registration: "Registration no.",
         button: "View & download ticket",
+        eyebrow: "Visitor e-ticket",
         qr: "Scan the QR code at the forum entrance",
         footer: "This is an automated message from the registration platform.",
         note: options.entryNote,
@@ -86,65 +87,65 @@ function buildEmailHtml(options: {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(labels.subjectName)}</title>
 </head>
-<body style="margin:0;padding:0;background:#f6f2ea;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;color:#1b2559;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f2ea;padding:24px 12px;">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e8e1d3;border-radius:18px;overflow:hidden;">
+<body style="margin:0;padding:0;background:#fbf0eb;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;color:#4f363a;">
+  <table role="presentation" dir="${dir}" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf0eb;">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" dir="${dir}" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e9d8d5;border-radius:18px;overflow:hidden;">
         <tr>
-          <td style="background:#16224a;padding:28px 32px;" align="${align}">
-            <img src="${options.logoUrl}" width="64" height="64" alt="" style="display:block;margin-bottom:14px;" />
+          <td bgcolor="#631429" style="background:#631429;padding:24px;" align="${align}">
+            <img src="${escapeHtml(options.logoUrl)}" width="220" height="54" alt="Marafid | مرافد" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px;color:#ffffff;font-size:16px;" />
+            <div style="color:#eeb49d;font-size:13px;font-weight:700;margin-bottom:5px;">${labels.eyebrow}</div>
             <div style="color:#ffffff;font-size:20px;font-weight:700;line-height:1.6;">${escapeHtml(options.brandName)}</div>
-            <div style="color:#e5ad4b;font-size:13px;margin-top:4px;letter-spacing:.02em;">${escapeHtml(options.eventNameEn)}</div>
           </td>
         </tr>
-        <tr><td style="height:4px;background:#e5ad4b;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="height:4px;background:#eeb49d;font-size:0;line-height:0;">&nbsp;</td></tr>
         <tr>
-          <td style="padding:32px;" align="${align}">
-            <p style="margin:0 0 8px;font-size:15px;color:#5b6478;">${labels.greeting}</p>
+          <td style="padding:24px;" align="${align}">
+            <p style="margin:0 0 8px;font-size:15px;color:#674e51;">${labels.greeting}</p>
             <p style="margin:0 0 18px;font-size:19px;font-weight:700;">${safeName}</p>
-            <p style="margin:0 0 24px;font-size:15px;line-height:1.9;color:#3c4661;">${labels.intro}</p>
+            <p style="margin:0 0 24px;font-size:15px;line-height:1.9;color:#4f363a;">${escapeHtml(labels.intro)}</p>
 
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf8f2;border:1px solid #ede6d8;border-radius:12px;margin-bottom:24px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf0eb;border:1px solid #e9d8d5;border-radius:12px;margin-bottom:24px;">
               <tr>
-                <td style="padding:16px 18px;font-size:13px;color:#6b7280;">${labels.date}</td>
+                <td style="padding:16px 18px;font-size:13px;color:#674e51;">${labels.date}</td>
                 <td style="padding:16px 18px;font-size:14px;font-weight:600;" align="${ar ? "left" : "right"}">${escapeHtml(options.eventDate)}</td>
               </tr>
               <tr>
-                <td style="padding:0 18px 16px;font-size:13px;color:#6b7280;vertical-align:top;">${labels.venue}</td>
+                <td style="padding:0 18px 16px;font-size:13px;color:#674e51;vertical-align:top;">${labels.venue}</td>
                 <td style="padding:0 18px 16px;font-size:14px;line-height:1.7;" align="${ar ? "left" : "right"}">
                   <strong>${safeVenue}</strong><br />
-                  <span style="color:#5b6478;font-size:13px;">${safeAddress}</span>
+                  <span style="color:#674e51;font-size:13px;">${safeAddress}</span>
                 </td>
               </tr>
               <tr>
-                <td style="padding:0 18px 16px;font-size:13px;color:#6b7280;">${labels.registration}</td>
-                <td style="padding:0 18px 16px;font-family:Consolas,Menlo,monospace;font-size:15px;font-weight:700;color:#16224a;" align="${ar ? "left" : "right"}">${safeNumber}</td>
+                <td style="padding:0 18px 16px;font-size:13px;color:#674e51;">${labels.registration}</td>
+                <td style="padding:0 18px 16px;font-family:Consolas,Menlo,monospace;font-size:15px;font-weight:700;color:#631429;" align="${ar ? "left" : "right"}">${safeNumber}</td>
               </tr>
             </table>
 
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td align="center" style="padding:8px 0 12px;">
-                  <div style="display:inline-block;padding:12px;border:1px solid #e8e1d3;border-radius:14px;background:#ffffff;">
+                  <div style="display:inline-block;padding:12px;border:1px solid #e9d8d5;border-radius:14px;background:#ffffff;">
                     <img src="cid:ticket-qr" width="190" height="190" alt="QR" style="display:block;" />
                   </div>
-                  <div style="font-size:12px;color:#6b7280;margin-top:10px;">${labels.qr}</div>
+                  <div style="font-size:12px;color:#674e51;margin-top:10px;">${labels.qr}</div>
                 </td>
               </tr>
             </table>
 
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 4px;">
               <tr><td align="center">
-                <a href="${escapeHtml(options.ticketLink)}" style="display:inline-block;background:#e5ad4b;color:#16224a;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:10px;">${labels.button}</a>
+                <a href="${escapeHtml(options.ticketLink)}" style="display:inline-block;background:#eeb49d;color:#631429;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;">${labels.button}</a>
               </td></tr>
             </table>
-            <p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:#7a8296;text-align:center;">${escapeHtml(labels.note)}</p>
+            <p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:#674e51;text-align:center;">${escapeHtml(labels.note)}</p>
           </td>
         </tr>
         <tr>
-          <td style="background:#fbf8f2;border-top:1px solid #ede6d8;padding:18px 32px;text-align:center;">
-            <p style="margin:0;font-size:11px;color:#8a91a3;line-height:1.7;">${labels.footer}</p>
-            <p style="margin:6px 0 0;font-size:11px;color:#8a91a3;direction:ltr;">${escapeHtml(getSiteUrl())}</p>
+          <td style="background:#fbf0eb;border-top:1px solid #e9d8d5;padding:18px 22px;text-align:center;">
+            <p style="margin:0;font-size:11px;color:#674e51;line-height:1.7;">${labels.footer}</p>
+            <p style="margin:6px 0 0;font-size:11px;color:#674e51;direction:ltr;">${escapeHtml(getSiteUrl())}</p>
           </td>
         </tr>
       </table>
@@ -226,12 +227,9 @@ export async function sendTicketEmail(payload: SendTicketPayload): Promise<SendT
     venueName: localized(content.event.venueName, locale),
     venueAddress: localized(content.event.venueAddress, locale),
     ticketLink: link,
-    logoUrl: /^https?:\/\//.test(settings.logoUrl)
-      ? settings.logoUrl
-      : `${getSiteUrl()}${settings.logoUrl.endsWith(".svg") ? "/brand/logo-mark.png" : settings.logoUrl}`,
+    logoUrl: `${getSiteUrl()}/brand/marafid/logo-email-light.png`,
     brandName: localized(content.brand.name, locale),
     entryNote: localized(content.event.note, locale),
-    eventNameEn: content.brand.name.en,
   });
 
   const text = ar
