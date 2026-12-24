@@ -43,16 +43,16 @@ export function TicketCard({
     >
       <div className="relative overflow-hidden bg-navy-900 px-6 py-5 text-white sm:px-8">
         <div className="pointer-events-none absolute inset-0 pattern-dark opacity-60" />
-        <div className="relative flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-white/20">
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-col items-start gap-3">
+            <span className="inline-flex w-36 max-w-full items-center">
               <Image
-                src={settings.logoUrl}
+                src="/brand/marafid/logo-light.svg"
                 alt=""
-                width={48}
-                height={48}
+                width={654}
+                height={159}
                 unoptimized
-                className="h-full w-full object-contain p-1"
+                className="h-auto w-full"
               />
             </span>
             <div>

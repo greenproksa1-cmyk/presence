@@ -1,11 +1,8 @@
 /**
  * Single source of truth for event information.
  *
- * DATE: One day, Sunday 10 January 2027 (owner-confirmed Dec 9, 2026).
- * NOTE: expomakkah.com still says 10–12 January and must be corrected.
- * Change ONLY startDate/endDate/displayDate*
- * here and every page, ticket, email, calendar file, metadata and JSON-LD
- * updates automatically.
+ * DATE: Sunday 10 through Tuesday 12 January 2027, inclusive.
+ * Public dates describe the event window, not daily session hours.
  *
  * BASE_PATH: When this deployment is mounted under a sub-path (e.g. /
  * on expomakkah.com) set `NEXT_PUBLIC_BASE_PATH=/`. When hosted on its own
@@ -24,11 +21,12 @@ export const event = {
   cityEn: "Makkah",
   countryAr: "المملكة العربية السعودية",
   countryEn: "Saudi Arabia",
-  /** One-day forum: Sunday 10 January 2027. */
+  /** Published opening date; the start instant also drives the countdown. */
   startDate: "2027-01-10T09:00:00+03:00",
-  endDate: "2027-01-10T18:00:00+03:00",
-  displayDateAr: "الأحد 10 يناير 2027",
-  displayDateEn: "Sunday 10 January 2027",
+  /** Last published calendar day; no closing hour is implied. */
+  endDate: "2027-01-12T00:00:00+03:00",
+  displayDateAr: "من 10 إلى 12 يناير 2027",
+  displayDateEn: "10–12 January 2027",
   doorsOpen: "09:00",
   timezone: "Asia/Riyadh",
   mainSiteUrl: "https://expomakkah.com/ar",
@@ -44,6 +42,11 @@ export const event = {
    * assets, and emails so the vercel.app host never leaks. */
   basePath: process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "",
 } as const;
+
+export const EVENT_START_DAY = event.startDate.slice(0, 10);
+export const EVENT_END_DAY = event.endDate.slice(0, 10);
+
+export const EVENT_DURATION_DAYS = Math.round((Date.parse(EVENT_END_DAY) - Date.parse(EVENT_START_DAY)) / 86_400_000) + 1;
 
 export const EVENT_TIMEZONE = event.timezone;
 export const EVENT_START = new Date(event.startDate);

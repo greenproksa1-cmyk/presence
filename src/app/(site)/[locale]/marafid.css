@@ -1,0 +1,105 @@
+/* Visitor brand, scoped to public routes. Admin keeps the original tokens. */
+@font-face {
+  font-family: "Marafid Noto Arabic";
+  src: url("/brand/marafid/noto-sans-arabic.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;
+}
+
+.marafid-site {
+  --color-cream-50: #fffbf9;
+  --color-cream-100: #fbf0eb;
+  --color-cream-200: #f7e3da;
+  --color-cream-300: #f2d8cd;
+  --color-border: #e9d8d5;
+  --color-border-strong: #dcbdb8;
+  --color-ink: #4f363a;
+  --color-muted: #674e51;
+  --color-muted-soft: #72595d;
+  --color-navy-50: #fbf0eb;
+  --color-navy-100: #f7e3da;
+  --color-navy-200: #eac8bf;
+  --color-navy-300: #eeb49d;
+  --color-navy-400: #d99078;
+  --color-navy-500: #b85c48;
+  --color-navy-600: #a04339;
+  --color-navy-700: #98351f;
+  --color-navy-800: #742233;
+  --color-navy-900: #631429;
+  --color-navy-950: #631429;
+  --color-gold-50: #fff7f1;
+  --color-gold-100: #f7e3da;
+  --color-gold-200: #f7d3c2;
+  --color-gold-300: #eeb49d;
+  --color-gold-400: #eeb49d;
+  --color-gold-500: #d1693a;
+  --color-gold-600: #aa4e30;
+  --color-gold-700: #98351f;
+  --color-gold-800: #742233;
+  --color-gold-900: #631429;
+  --shadow-soft: 0 14px 40px -28px #63142955;
+  --shadow-card: 0 18px 45px -29px #63142960;
+  --marafid-font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-cream-100);
+  color: var(--color-ink);
+  font-family: var(--marafid-font);
+}
+:lang(ar) .marafid-site {
+  --marafid-font: "Marafid Noto Arabic", "IBM Plex Sans Arabic", Arial, sans-serif;
+}
+.marafid-site h1, .marafid-site h2, .marafid-site h3, .marafid-site h4 {
+  font-family: var(--marafid-font);
+}
+.marafid-site > main { flex: 1; }
+.marafid-header, .marafid-footer { background: #631429; color: #f8e3db; }
+.marafid-header { border-bottom: 1px solid #eeb49d40; }
+.marafid-header-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: clamp(.6rem, 2vw, 1rem);
+  border: 1px solid #fff5;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 700;
+}
+.marafid-header-link:hover, .marafid-header-link:focus-visible { background: #fff2; }
+.marafid-footer a { padding-block: .4rem; }
+.marafid-footer a:hover { text-decoration: underline; color: #fff; }
+.marafid-site .pattern-dark, .marafid-site .pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='80' viewBox='0 0 116 80'%3E%3Cpath fill='none' stroke='%23eeb49d' stroke-opacity='.30' stroke-linecap='round' d='M33 26v24m5-25v26m5-29v32m5-35v38m5-40v42m5-45v48m5-46v44m5-42v40m5-36v32m5-29v26m5-24v22'/%3E%3C/svg%3E");
+  background-size: 116px 80px;
+}
+.marafid-hero {
+  background: #631429;
+  color: #fff;
+}
+.marafid-hero-photo { object-position: center 45%; }
+.marafid-hero-shade {
+  background: linear-gradient(270deg, #631429f7, #631429d4 48%, #63142977), linear-gradient(0deg, #631429ad, transparent 80%);
+}
+.marafid-site:dir(ltr) .marafid-hero-shade {
+  background: linear-gradient(90deg, #631429f7, #631429d4 48%, #63142977), linear-gradient(0deg, #631429ad, transparent 80%);
+}
+.marafid-hero-title-accent {
+  color: #f7d3c2;
+  background: linear-gradient(125deg, #f7d3c2, #eeb49d 52%, #e5a0b4);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .marafid-hero-title-accent { background: none; -webkit-text-fill-color: currentColor; }
+}
+@media (max-width: 639px) {
+  .marafid-site .marafid-hero-shade { background: linear-gradient(0deg, #631429, #631429d9 55%, #631429aa); }
+  .marafid-hero-photo { object-position: 37% center; }
+}

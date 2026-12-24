@@ -330,7 +330,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
     description: {
       ar: `سجّل مجانًا لحضور ${event.nameAr} في ${event.venueAr}، ${event.cityAr}، ${event.displayDateAr}. تذكرة إلكترونية فورية مع رمز QR.`,
-      en: `Register free for ${event.nameEn} at ${event.venueEn}, ${event.cityEn}, on ${event.displayDateEn}. Instant e-ticket with a QR code.`,
+      en: `Register free for ${event.nameEn} at ${event.venueEn}, ${event.cityEn}, ${event.displayDateEn}. Instant e-ticket with a QR code.`,
     },
   },
 };
@@ -470,6 +470,7 @@ export function formatEventDate(locale: Locale, _date?: Date): string {
   const tag = locale === "ar" ? "ar-SA" : "en-GB";
 
   if (!isSameDay(start, end)) {
+    if (locale === "ar") return event.displayDateAr;
     return new Intl.DateTimeFormat(tag, {
       ...gregorian(locale),
       day: "numeric",

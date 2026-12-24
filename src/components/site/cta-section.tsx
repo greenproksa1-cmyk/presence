@@ -34,7 +34,7 @@ export function CtaSection({
             </p>
             <div className="mt-7 flex justify-center">
               <Link
-                href="/register"
+                href={`/${locale}/register`}
                 className={cn(
                   buttonVariants({ variant: "gold", size: "lg" }),
                   "h-12 gap-2 px-7 text-[0.95rem]",

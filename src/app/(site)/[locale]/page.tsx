@@ -3,6 +3,7 @@ import { getDictionary, localized } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { getEventSettings, formatEventDate, EVENT_TIMEZONE } from "@/lib/site-content";
 import { getSiteUrl } from "@/lib/crypto";
+import { EVENT_END_DAY, EVENT_START_DAY } from "@/config/event";
 import { StepsSection } from "@/components/site/steps-section";
 import { Hero } from "@/components/site/hero";
 import { AboutSection } from "@/components/site/about-section";
@@ -14,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const settings = await getEventSettings();
   return {
-    title: settings.content.seo.title[locale],
-    description: settings.content.seo.description[locale],
+    title: `${settings.content.brand.name[locale]} | ${formatEventDate(locale)}`,
+    description: `${localized(settings.content.hero.description, locale)} ${formatEventDate(locale)}.`,
     alternates: { canonical: `/${locale}`, languages: { ar: "/ar", en: "/en" } },
   };
 }
@@ -30,12 +31,12 @@ export default async function HomePage() {
     "@context": "https://schema.org",
     "@type": "Event",
     name: content.brand.name[locale],
-    startDate: settings.eventDate.toISOString(),
-    endDate: settings.eventDate.toISOString(),
+    startDate: EVENT_START_DAY,
+    endDate: EVENT_END_DAY,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     timeZone: EVENT_TIMEZONE,
-    description: content.seo.description[locale],
+    description: localized(content.hero.description, locale),
     url: getSiteUrl(),
     image: [`${getSiteUrl()}/og.jpg`],
     location: {

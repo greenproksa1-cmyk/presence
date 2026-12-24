@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/format";
@@ -22,16 +23,17 @@ export function PageHero({
   compact?: boolean;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="pointer-events-none absolute inset-0 pattern-dark opacity-60" />
-      <div className="pointer-events-none absolute -top-28 end-[-6%] h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" />
+    <section className="marafid-hero relative isolate overflow-hidden">
+      <Image src="/brand/marafid/makkah-pilgrims.webp" alt="" fill sizes="100vw" className="marafid-hero-photo -z-20 object-cover" />
+      <div className="marafid-hero-shade pointer-events-none absolute inset-0 -z-10" />
+      <div className="pointer-events-none absolute inset-0 -z-10 pattern-dark opacity-30" />
       <div
         className={cn(
           "container-page relative",
           compact ? "py-8 sm:py-10" : "py-12 sm:py-16",
         )}
       >
-        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-[0.74rem] text-white/60">
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-[0.74rem] text-white/85">
           <Link href={homeHref} className="transition-colors hover:text-white">
             {homeLabel}
           </Link>
@@ -50,7 +52,7 @@ export function PageHero({
             {title}
           </h1>
           {description ? (
-            <p className="mt-4 max-w-2xl text-[0.95rem] leading-8 text-white/70">{description}</p>
+            <p className="mt-4 max-w-2xl text-[0.95rem] leading-8 text-white/90">{description}</p>
           ) : null}
           {children}
         </div>

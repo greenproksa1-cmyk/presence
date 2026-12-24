@@ -301,7 +301,7 @@ export function RegistrationForm({
           <span className="text-[0.8rem] leading-6 text-muted">
             {r.consent}{" "}
             <Link
-              href="/privacy"
+              href={`/${locale}/privacy`}
               className="font-semibold text-navy-800 underline underline-offset-4 hover:text-gold-700"
               target="_blank"
             >

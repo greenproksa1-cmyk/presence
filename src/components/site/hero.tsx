@@ -5,6 +5,7 @@ import type { Dictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/lib/types";
 import type { EventSettingsView } from "@/lib/types";
 import { localized } from "@/i18n";
+import { EVENT_DURATION_DAYS } from "@/config/event";
 import { formatEventDate } from "@/lib/site-content";
 import { buttonVariants } from "@/components/ui/button";
 import { Countdown } from "@/components/site/countdown";
@@ -29,33 +30,30 @@ export function Hero({
   const event = content.event;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+    <section className="marafid-hero relative isolate overflow-hidden">
       <Image
-        src={settings.heroImageUrl}
+        src="/brand/marafid/makkah-pilgrims.webp"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover opacity-40"
+        className="marafid-hero-photo -z-20 object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/80 via-navy-950/85 to-navy-950" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-l from-navy-950/20 via-transparent to-navy-950/70 lg:to-navy-950/50" />
-      <div className="pointer-events-none absolute inset-0 -z-10 pattern-dark opacity-60" />
-      <div className="pointer-events-none absolute -top-40 start-[-12%] -z-10 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl" />
+      <div className="marafid-hero-shade pointer-events-none absolute inset-0 -z-10" />
+      <div className="pointer-events-none absolute inset-0 -z-10 pattern-dark opacity-35" />
 
-      <div className="container-page grid gap-9 py-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14 lg:py-20">
-        <div className="rise-in order-2 lg:order-1">
+      <div className="container-page grid gap-8 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.62fr)] lg:items-end lg:gap-18 lg:py-24">
+        <div className="rise-in min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-300/10 px-3.5 py-1.5 text-[0.72rem] font-semibold text-gold-200">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             {dict.home.officialPlatform}
           </p>
 
-          <h1 className="mt-5 text-[2.15rem] leading-[1.3] text-white sm:text-[2.9rem] lg:text-[3.4rem]">
-            <span>{localized(hero.titleBefore, locale)}</span>{" "}
-            <span className="bg-gradient-to-l from-gold-200 via-gold-300 to-gold-500 bg-clip-text text-transparent">
-              {localized(hero.titleHighlight, locale)}
-            </span>{" "}
-            <span>{localized(hero.titleAfter, locale)}</span>
+          <h1 className="mt-5 text-[clamp(2.05rem,4.8vw,4rem)] leading-[1.15] text-white">
+            <span className="block">{locale === "ar" ? "منتدى مكة" : "Makkah"}</span>
+            <span className="marafid-hero-title-accent block pb-1">
+              {locale === "ar" ? "للإعاشة والتموين الغذائي" : "Catering & Food Supply Forum"}
+            </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-[0.98rem] leading-8 text-white/75 sm:text-[1.04rem]">
@@ -64,10 +62,10 @@ export function Hero({
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              href="/register"
+              href={`/${locale}/register`}
               className={cn(
                 buttonVariants({ variant: "gold", size: "lg" }),
-                "h-13 min-h-12 gap-2 px-7 text-[0.96rem] shadow-[0_12px_32px_-10px_rgba(229,173,75,0.65)]",
+                "min-h-12 gap-2 rounded-full px-6 text-[0.94rem] shadow-lg",
               )}
             >
               <Ticket className="h-4.5 w-4.5" aria-hidden="true" />
@@ -76,7 +74,7 @@ export function Hero({
             </Link>
             <a
               href="#event"
-              className="inline-flex h-12 items-center justify-center rounded-xl border border-white/25 bg-white/5 px-6 text-[0.92rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/35 bg-white/5 px-6 text-[0.92rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
             >
               {localized(hero.secondaryCta, locale)}
             </a>
@@ -93,58 +91,11 @@ export function Hero({
             </span>
           </div>
 
-          <div className="mt-8 lg:hidden">
-            <div className="mt-0">
-              <Countdown
-                targetIso={new Date(settings.eventDate).toISOString()}
-                labels={COUNTDOWN_LABELS[locale]}
-              />
-            </div>
-
-            <dl className="mt-3 grid gap-2.5">
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-400/15 text-gold-300">
-                  <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-[0.68rem] text-white/55">{dict.home.eventDateLabel}</dt>
-                  <dd className="text-[0.92rem] font-bold text-white">
-                    {formatEventDate(locale, settings.eventDate)}
-                  </dd>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-400/15 text-gold-300">
-                  <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-[0.68rem] text-white/55">{dict.home.venueLabel}</dt>
-                  <dd className="text-[0.92rem] font-bold text-white">
-                    {localized(event.venueName, locale)}
-                  </dd>
-                  <dd className="truncate text-[0.7rem] text-white/55">
-                    {localized(event.venueAddress, locale)}
-                  </dd>
-                </div>
-              </div>
-            </dl>
-          </div>
         </div>
 
-        <div className="rise-in rise-in-delay-1 order-1 mx-auto w-full max-w-[30rem] lg:order-2 lg:max-w-none">
-          <div className="relative rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-3 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-4">
-            <div className="flex items-center justify-center rounded-2xl bg-white px-6 py-4 sm:py-7">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand/logo-full.png"
-                alt={content.brand.name[locale]}
-                width={1400}
-                height={882}
-                className="h-24 w-auto sm:h-44"
-              />
-            </div>
-
-            <div className="hidden lg:block">
+        <div className="rise-in rise-in-delay-1 w-full max-w-[27rem] lg:justify-self-end">
+          <div className="rounded-[1.5rem] border border-white/25 bg-navy-950/75 p-4 shadow-card backdrop-blur-sm sm:p-5">
+            <p className="text-sm font-bold text-gold-200">{dict.nav.event}</p>
             <div className="mt-3 sm:mt-4">
               <Countdown
                 targetIso={new Date(settings.eventDate).toISOString()}
@@ -162,6 +113,9 @@ export function Hero({
                   <dd className="text-[0.92rem] font-bold text-white">
                     {formatEventDate(locale, settings.eventDate)}
                   </dd>
+                  <dd className="text-[0.72rem] text-white/80">
+                    {EVENT_DURATION_DAYS} {locale === "ar" ? "أيام" : "days"}
+                  </dd>
                 </div>
               </div>
               <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3">
@@ -173,13 +127,12 @@ export function Hero({
                   <dd className="text-[0.92rem] font-bold text-white">
                     {localized(event.venueName, locale)}
                   </dd>
-                  <dd className="truncate text-[0.7rem] text-white/55">
+                  <dd className="text-[0.75rem] leading-5 text-white/80">
                     {localized(event.venueAddress, locale)}
                   </dd>
                 </div>
               </div>
             </dl>
-            </div>
           </div>
         </div>
       </div>

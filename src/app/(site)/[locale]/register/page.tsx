@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarDays, MapPin, QrCode, ShieldCheck, Ticket } from "lucide-react";
 import { getDictionary, localized } from "@/i18n";
 import { getLocale } from "@/i18n/server";
+import { EVENT_DURATION_DAYS } from "@/config/event";
 import { getEventSettings, formatEventDate } from "@/lib/site-content";
 import { getCountryOptions } from "@/lib/countries";
 import { ORGANIZATION_TYPES } from "@/lib/types";
@@ -34,20 +35,21 @@ export default async function RegisterPage() {
         title={dict.register.title}
         description={dict.register.description}
         homeLabel={dict.nav.home}
+        homeHref={`/${locale}`}
         currentLabel={dict.nav.register}
         compact
       >
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.75rem] font-medium text-muted">
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.75rem] font-medium text-white/90">
           <span className="inline-flex items-center gap-1.5">
-            <Ticket className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
+            <Ticket className="h-3.5 w-3.5 text-gold-200" aria-hidden="true" />
             {localized(content.event.participationValue, locale)}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <QrCode className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
+            <QrCode className="h-3.5 w-3.5 text-gold-200" aria-hidden="true" />
             {dict.home.instantTicket}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 text-gold-200" aria-hidden="true" />
             {dict.register.secureNote}
           </span>
         </div>
@@ -91,19 +93,22 @@ export default async function RegisterPage() {
                 <div className="flex items-start gap-3">
                   <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
                   <div>
-                    <dt className="text-[0.65rem] text-white/45">{dict.home.eventDateLabel}</dt>
+                    <dt className="text-[0.65rem] text-white/75">{dict.home.eventDateLabel}</dt>
                     <dd className="mt-0.5 text-[0.8rem] font-medium leading-6 text-white/90">
                       {formatEventDate(locale, settings.eventDate)}
+                    </dd>
+                    <dd className="text-[0.72rem] text-white/80">
+                      {EVENT_DURATION_DAYS} {locale === "ar" ? "أيام" : "days"}
                     </dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
                   <div>
-                    <dt className="text-[0.65rem] text-white/45">{dict.home.venueLabel}</dt>
+                    <dt className="text-[0.65rem] text-white/75">{dict.home.venueLabel}</dt>
                     <dd className="mt-0.5 text-[0.8rem] font-medium leading-6 text-white/90">
                       {localized(content.event.venueName, locale)}
-                      <span className="mt-0.5 block text-[0.7rem] font-normal text-white/50">
+                      <span className="mt-0.5 block text-[0.7rem] font-normal text-white/80">
                         {localized(content.event.venueAddress, locale)}
                       </span>
                     </dd>
@@ -112,7 +117,7 @@ export default async function RegisterPage() {
                 <div className="flex items-start gap-3">
                   <Ticket className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
                   <div>
-                    <dt className="text-[0.65rem] text-white/45">
+                    <dt className="text-[0.65rem] text-white/75">
                       {localized(content.event.participationLabel, locale)}
                     </dt>
                     <dd className="mt-0.5 text-[0.8rem] font-medium text-white/90">
@@ -137,7 +142,7 @@ export default async function RegisterPage() {
                 </p>
               </div>
               <Link
-                href="/privacy"
+                href={`/${locale}/privacy`}
                 className="mt-4 inline-flex items-center gap-1.5 text-[0.72rem] font-medium text-navy-700 underline underline-offset-4 hover:text-gold-700"
               >
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />

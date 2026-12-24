@@ -65,8 +65,8 @@ export function StepsSection({ locale }: { locale: Locale }) {
         </ol>
         <div className="mt-9 flex justify-center">
           <Link
-            href="/register"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gold-400 px-7 text-[0.94rem] font-bold text-navy-950 shadow-soft transition-colors hover:bg-gold-300"
+            href={`/${locale}/register`}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold-400 px-7 text-[0.94rem] font-bold text-navy-950 shadow-soft transition-colors hover:bg-gold-300"
           >
             {c.cta}
           </Link>
