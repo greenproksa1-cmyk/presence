@@ -10,7 +10,9 @@ import { signInAction, type LoginState } from "./actions";
 
 export function LoginForm({
   labels,
+  notice,
 }: {
+  notice?: string;
   labels: {
     title: string;
     subtitle: string;
@@ -56,6 +58,10 @@ export function LoginForm({
           <h1 className="text-2xl font-bold text-navy-950">{labels.title}</h1>
           <p className="mt-2 text-sm leading-6 text-muted">{labels.subtitle}</p>
         </div>
+
+        {notice && !errorMessage ? (
+          <p role="status" className="mb-5 rounded-xl border border-green-200 bg-green-50 p-3 text-sm leading-6 text-green-800">{notice}</p>
+        ) : null}
 
         {errorMessage ? (
           <div

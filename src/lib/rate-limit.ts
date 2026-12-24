@@ -18,6 +18,7 @@ export async function consumeRateLimit(
   key: string,
   limit: number,
   windowSeconds: number,
+  options: { strict?: boolean } = {},
 ): Promise<RateLimitResult> {
   const windowMs = windowSeconds * 1000;
   const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
@@ -30,6 +31,7 @@ export async function consumeRateLimit(
       DO UPDATE SET "count" = "rate_limits"."count" + 1
       RETURNING "count"
     `;
+    if (options.strict && rows.length !== 1) throw new Error("Missing rate limit counter");
     const count = Number(rows[0]?.count ?? 1);
     return {
       allowed: count <= limit,
@@ -41,6 +43,7 @@ export async function consumeRateLimit(
       ),
     };
   } catch (error) {
+    if (options.strict) throw error;
     // The database is required for every privileged operation anyway; let the
     // caller surface its own error instead of masking it as a rate limit.
     console.error("[rate-limit] failed", error);

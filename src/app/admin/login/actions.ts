@@ -20,6 +20,7 @@ interface Candidate {
   name: string;
   email: string;
   adminRole: AdminRole | null;
+  expectedAdminPasswordHash?: string;
 }
 
 export async function signInAction(
@@ -50,6 +51,7 @@ export async function signInAction(
         name: admin.name,
         email: admin.email,
         adminRole: admin.role,
+        expectedAdminPasswordHash: admin.passwordHash,
       };
     }
 
@@ -93,11 +95,17 @@ export async function signInAction(
     adminRole: candidate.adminRole,
   };
 
+  try {
+    const created = await createSession(
+      { type: candidate.type, id: candidate.id, email: candidate.email },
+      { ip: meta.ip, userAgent: meta.userAgent },
+      candidate.expectedAdminPasswordHash,
+    );
+    if (!created) return { error: "invalid" };
+  } catch {
+    return { error: "system" };
+  }
   await clearRateLimit(rateLimitKey);
-  await createSession(
-    { type: candidate.type, id: candidate.id, email: candidate.email },
-    { ip: meta.ip, userAgent: meta.userAgent },
-  );
 
   try {
     const now = new Date();

@@ -59,6 +59,11 @@ export function AdminShell({
             >
               {dict.auth.backToSite}
             </Link>
+            {user.role === "ADMIN" ? (
+              <Link href="/admin/account/password" className="marafid-header-link">
+                {locale === "ar" ? "تغيير كلمة المرور" : "Change password"}
+              </Link>
+            ) : null}
             <form action={signOutAction}>
               <button
                 type="submit"

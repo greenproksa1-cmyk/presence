@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: { searchParams: Promise<{ passwordChanged?: string }> }) {
   const auth = await getAuth();
   if (auth.user) {
     redirect(auth.user.role === "ADMIN" ? "/admin/dashboard" : "/admin/check-in");
@@ -19,9 +21,11 @@ export default async function AdminLoginPage() {
 
   const locale = await getLocale();
   const dict = getDictionary(locale);
+  const passwordChanged = (await searchParams).passwordChanged === "1";
 
   return (
     <LoginForm
+      notice={passwordChanged ? (locale === "ar" ? "تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة." : "Password changed. Sign in with the new password.") : undefined}
       labels={{
         title: dict.auth.title,
         subtitle: dict.auth.subtitle,

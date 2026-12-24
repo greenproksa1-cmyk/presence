@@ -8,7 +8,7 @@ import { generateSessionToken, getSessionSecret, hashIp, hashToken } from "@/lib
 
 export const SESSION_COOKIE = "mff_session";
 const SESSION_MAX_AGE_HOURS = 12;
-const SESSION_IDLE_MINUTES = 120;
+export const SESSION_IDLE_MINUTES = 120;
 
 type SessionWithUsers = Prisma.AuthSessionGetPayload<{
   include: { adminUser: true; staffUser: true };
@@ -55,21 +55,39 @@ function unsign(value: string): string | null {
 export async function createSession(
   principal: { type: AuthRole; id: string; email: string },
   meta: { ip: string | null; userAgent: string | null },
-): Promise<void> {
+  expectedAdminPasswordHash?: string,
+): Promise<boolean> {
   const token = generateSessionToken();
   const expiresAt = new Date(Date.now() + SESSION_MAX_AGE_HOURS * 3_600_000);
 
-  await prisma.authSession.create({
-    data: {
-      tokenHash: hashToken(token),
-      adminUserId: principal.type === "ADMIN" ? principal.id : null,
-      staffUserId: principal.type === "STAFF" ? principal.id : null,
-      ipHash: hashIp(meta.ip),
-      userAgent: meta.userAgent,
-      expiresAt,
-      lastSeenAt: new Date(),
-    },
-  });
+  const data = {
+    tokenHash: hashToken(token),
+    adminUserId: principal.type === "ADMIN" ? principal.id : null,
+    staffUserId: principal.type === "STAFF" ? principal.id : null,
+    ipHash: hashIp(meta.ip),
+    userAgent: meta.userAgent,
+    expiresAt,
+    lastSeenAt: new Date(),
+  };
+  if (principal.type === "ADMIN") {
+    if (!expectedAdminPasswordHash) return false;
+    const created = await prisma.$transaction(async (tx) => {
+      // Serialize session issuance with a concurrent password change. A login
+      // verified against the old hash must not create a new surviving session.
+      const rows = await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "admin_users"
+        WHERE "id" = ${principal.id}::uuid AND "is_active"
+          AND "password_hash" = ${expectedAdminPasswordHash}
+        FOR UPDATE
+      `;
+      if (rows.length !== 1) return false;
+      await tx.authSession.create({ data });
+      return true;
+    });
+    if (!created) return false;
+  } else {
+    await prisma.authSession.create({ data });
+  }
 
   const jar = await cookies();
   jar.set(SESSION_COOKIE, sign(token), {
@@ -84,6 +102,7 @@ export async function createSession(
   prisma.authSession
     .deleteMany({ where: { expiresAt: { lt: new Date(Date.now() - 7 * 86_400_000) } } })
     .catch(() => {});
+  return true;
 }
 
 // Deduped per request: the admin layout and page both need the session, and
@@ -125,6 +144,10 @@ export const getAuth = cache(async (): Promise<AuthContext> => {
     prisma.authSession
       .update({ where: { id: session.id }, data: { lastSeenAt: new Date(now) } })
       .catch(() => {});
+  }
+
+  if (session.adminUserId && !session.adminUser?.isActive) {
+    return { user: null, sessionId: null, unavailable: false };
   }
 
   if (session.adminUserId) {
@@ -169,6 +192,11 @@ export async function requireStaffOrAdmin(): Promise<AuthUser> {
   const auth = await getAuth();
   if (!auth.user) redirect("/admin/login");
   return auth.user;
+}
+
+export async function expireSessionCookie(): Promise<void> {
+  const jar = await cookies();
+  jar.delete(SESSION_COOKIE);
 }
 
 export async function destroySession(): Promise<void> {
