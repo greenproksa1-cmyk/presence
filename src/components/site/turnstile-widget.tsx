@@ -70,7 +70,7 @@ export function TurnstileWidget({
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
-        onLoad={() => setReady(true)}
+        onReady={() => setReady(true)}
       />
       {!ready ? (
         <div className="h-[65px] w-full max-w-[300px] animate-pulse rounded-lg border border-border bg-cream-200" />

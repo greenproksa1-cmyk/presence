@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertCircle, LockKeyhole, ShieldCheck, Ticket } from "lucide-react";
 import { registerAction } from "@/app/(site)/[locale]/register/actions";
@@ -33,13 +33,26 @@ export function RegistrationForm({
   const [turnstileNonce, setTurnstileNonce] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
-  const startedAtRef = useRef<HTMLInputElement>(null);
+  const startedAt = useRef(0);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    // Render-time clock access is impure; the timestamp is stamped on mount and
-    // submitted with the form for the server-side minimum-time bot check.
-    if (startedAtRef.current) startedAtRef.current.value = String(Date.now());
+    // Begin once the form is interactive, and respect the existing 2-second check.
+    startedAt.current = Date.now();
+    const timer = window.setTimeout(() => setReady(true), 2100);
+    return () => window.clearTimeout(timer);
   }, []);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!ready || pending) return;
+    const data = new FormData(event.currentTarget);
+    data.set("startedAt", String(startedAt.current));
+    // A React form action resets uncontrolled inputs when the server returns
+    // normally, including validation errors. Dispatch without a form action so
+    // inputs, autofill, selectors and consent stay in the browser on failure.
+    startTransition(() => action(data));
+  }
 
   useEffect(() => {
     if (!state.formError && !state.fieldErrors) return;
@@ -50,6 +63,7 @@ export function RegistrationForm({
       firstInvalid.focus({ preventScroll: true });
       firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
+      errorRef.current?.focus({ preventScroll: true });
       errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
@@ -64,33 +78,49 @@ export function RegistrationForm({
 
   const errors = state.fieldErrors ?? {};
   const r = dict.register;
+  const hasErrors = Object.keys(errors).length > 0;
+  const summary = state.formError || (hasErrors
+    ? locale === "ar" ? "راجع الحقول المعلّمة أدناه وحاول مرة أخرى." : "Check the marked fields below and try again."
+    : undefined);
+  const retained = locale === "ar"
+    ? "بياناتك المدخلة ما زالت في النموذج. لا تحتاج إلى تحديث الصفحة."
+    : "Your entries are still here. You do not need to refresh the page.";
   const optional = dict.common.optional;
 
   return (
     <form
       ref={formRef}
-      action={action}
+      method="post"
+      onSubmit={submit}
       noValidate
       className="relative"
-      aria-describedby={state.formError ? "registration-error" : undefined}
+      aria-describedby={summary ? "registration-error" : undefined}
+      aria-busy={pending}
     >
-      <input ref={startedAtRef} type="hidden" name="startedAt" defaultValue="0" />
       <input type="hidden" name="locale" value={locale} />
       <div className="sr-only absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {state.formError ? (
+      <noscript>
+        <p className="mb-4 text-sm text-muted">
+          {locale === "ar" ? "فعّل JavaScript لإرسال النموذج." : "Enable JavaScript to submit this form."}
+        </p>
+      </noscript>
+
+      {summary ? (
         <div
           ref={errorRef}
           id="registration-error"
           role="alert"
+          tabIndex={-1}
           className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-[0.85rem] leading-6 text-red-800"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
-            <p className="font-semibold">{state.formError}</p>
+            <p className="font-semibold">{summary}</p>
+            <p className="mt-1">{retained}</p>
             {state.code === "duplicate" ? (
               <p className="mt-1 text-red-700">{r.alreadyRegistered}</p>
             ) : null}
@@ -124,6 +154,7 @@ export function RegistrationForm({
                 placeholder={r.fullNamePlaceholder}
                 maxLength={120}
                 invalid={Boolean(errors.fullName)}
+                aria-describedby={errors.fullName ? "fullName-error" : undefined}
                 required
               />
             </Field>
@@ -139,6 +170,7 @@ export function RegistrationForm({
                 placeholder={r.emailPlaceholder}
                 maxLength={254}
                 invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "email-error" : undefined}
                 required
               />
             </Field>
@@ -154,6 +186,7 @@ export function RegistrationForm({
                 placeholder={r.phonePlaceholder}
                 maxLength={40}
                 invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? "phone-error" : "phone-hint"}
                 required
               />
             </Field>
@@ -165,6 +198,7 @@ export function RegistrationForm({
                 defaultValue="SA"
                 autoComplete="country"
                 invalid={Boolean(errors.countryCode)}
+                aria-describedby={errors.countryCode ? "countryCode-error" : undefined}
                 required
               >
                 <option value="">{r.countryPlaceholder}</option>
@@ -184,6 +218,7 @@ export function RegistrationForm({
                 placeholder={r.cityPlaceholder}
                 maxLength={80}
                 invalid={Boolean(errors.city)}
+                aria-describedby={errors.city ? "city-error" : undefined}
                 required
               />
             </Field>
@@ -217,6 +252,7 @@ export function RegistrationForm({
                 placeholder={r.companyPlaceholder}
                 maxLength={140}
                 invalid={Boolean(errors.company)}
+                aria-describedby={errors.company ? "company-error" : undefined}
                 required
               />
             </Field>
@@ -229,6 +265,7 @@ export function RegistrationForm({
                 placeholder={r.jobTitlePlaceholder}
                 maxLength={100}
                 invalid={Boolean(errors.jobTitle)}
+                aria-describedby={errors.jobTitle ? "jobTitle-error" : undefined}
                 required
               />
             </Field>
@@ -244,6 +281,7 @@ export function RegistrationForm({
                 name="organizationType"
                 defaultValue=""
                 invalid={Boolean(errors.organizationType)}
+                aria-describedby={errors.organizationType ? "organizationType-error" : undefined}
                 required
               >
                 <option value="">{r.organizationTypePlaceholder}</option>
@@ -282,6 +320,7 @@ export function RegistrationForm({
               maxLength={300}
               rows={3}
               invalid={Boolean(errors.interest)}
+              aria-describedby={errors.interest ? "interest-error" : undefined}
             />
           </Field>
         </section>
@@ -296,6 +335,7 @@ export function RegistrationForm({
             value="true"
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-strong accent-gold-500"
             aria-invalid={Boolean(errors.consent) || undefined}
+            aria-describedby={errors.consent ? "consent-error" : undefined}
             required
           />
           <span className="text-[0.8rem] leading-6 text-muted">
@@ -310,7 +350,7 @@ export function RegistrationForm({
           </span>
         </label>
         {errors.consent ? (
-          <p className="mt-2 ps-7 text-xs font-medium text-red-600" role="alert">
+          <p id="consent-error" className="mt-2 ps-7 text-xs font-medium text-red-600" role="alert">
             {errors.consent}
           </p>
         ) : null}
@@ -331,7 +371,7 @@ export function RegistrationForm({
           type="submit"
           variant="gold"
           size="lg"
-          disabled={pending}
+          disabled={!ready || pending}
           className={cn("h-12 w-full gap-2 text-[0.95rem]", pending && "cursor-wait")}
         >
           <Ticket className="h-4.5 w-4.5" aria-hidden="true" />

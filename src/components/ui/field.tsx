@@ -101,10 +101,10 @@ export function Field({
       </div>
       {children}
       {hint && !error ? (
-        <p className="text-xs leading-5 text-muted-soft">{hint}</p>
+        <p id={`${htmlFor}-hint`} className="text-xs leading-5 text-muted-soft">{hint}</p>
       ) : null}
       {error ? (
-        <p className="text-xs font-medium leading-5 text-red-600" role="alert">
+        <p id={`${htmlFor}-error`} className="text-xs font-medium leading-5 text-red-600" role="alert">
           {error}
         </p>
       ) : null}
