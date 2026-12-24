@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useActionState } from "react";
 import { AlertCircle, Loader2, LockKeyhole, ShieldCheck } from "lucide-react";
@@ -36,18 +37,18 @@ export function LoginForm({
         : null;
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center gap-6 bg-navy-950 px-4 py-10">
-      <div className="pointer-events-none absolute inset-0 pattern-dark opacity-60" />
-      <div className="pointer-events-none absolute -top-32 start-[-10%] h-96 w-96 rounded-full bg-gold-500/10 blur-3xl" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/brand/logo-full.png"
-        alt=""
-        width={1400}
-        height={882}
-        className="relative h-28 w-auto rounded-2xl bg-white px-6 py-3 shadow-card sm:h-32"
+    <main id="main" tabIndex={-1} className="relative isolate flex min-h-svh flex-col items-center justify-center gap-6 bg-navy-950 px-4 py-8 sm:py-12">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 pattern-dark opacity-60" />
+      <Image
+        src="/brand/marafid/logo-light.svg"
+        alt="مرافد | Marafid"
+        width={654}
+        height={159}
+        unoptimized
+        preload
+        className="h-auto w-64 max-w-full sm:w-72"
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-gold-300/40 bg-white p-8 shadow-card sm:p-10">
+      <div className="w-full max-w-md rounded-2xl border border-gold-300/40 bg-white p-6 shadow-card sm:p-9">
         <div className="mb-8 text-center">
           <span className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-gold-300">
             <LockKeyhole className="h-6 w-6" aria-hidden="true" />
@@ -116,6 +117,6 @@ export function LoginForm({
           </Link>
         </p>
       </div>
-    </section>
+    </main>
   );
 }

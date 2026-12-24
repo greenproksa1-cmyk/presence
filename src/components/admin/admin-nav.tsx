@@ -27,8 +27,8 @@ export function AdminNav({
             className={cn(
               "whitespace-nowrap rounded-lg px-3 py-2 text-[0.82rem] font-medium transition-colors",
               active
-                ? "bg-navy-900 text-white shadow-sm"
-                : "text-navy-800 hover:bg-white hover:text-navy-950",
+                ? "bg-cream-100 text-navy-950 shadow-sm"
+                : "text-white hover:bg-white/15",
             )}
           >
             {item.label}

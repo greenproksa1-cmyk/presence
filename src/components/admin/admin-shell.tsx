@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { LogOut } from "lucide-react";
 import type { AuthUser } from "@/lib/session";
 import type { Dictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/lib/types";
@@ -28,30 +29,33 @@ export function AdminShell({
 }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-border bg-cream-100/95 backdrop-blur">
-        <div className="container-page flex flex-wrap items-center justify-between gap-3 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-gold-300">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-[0.9rem] font-bold text-navy-950">
-                {dict.admin.consoleLabel}
-              </p>
-              <p className="truncate text-[0.7rem] text-muted">
-                {dict.admin.signedInAs}: {user.name}
-              </p>
+      <header className="marafid-header sm:sticky sm:top-0 sm:z-40">
+        <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-3 sm:basis-auto sm:gap-4">
+            <Image
+              src="/brand/marafid/logo-light.svg"
+              alt={locale === "ar" ? "مرافد" : "Marafid"}
+              width={654}
+              height={159}
+              unoptimized
+              className="h-auto w-[8.5rem] shrink-0 sm:w-48"
+            />
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 sm:border-s sm:border-white/25 sm:ps-4">
+              <div className="min-w-0">
+                <p className="text-[0.88rem] font-bold text-white">{dict.admin.consoleLabel}</p>
+                <p className="break-words text-[0.72rem]">{dict.admin.signedInAs}: {user.name}</p>
+              </div>
+              <Badge tone={user.role === "ADMIN" ? "gold" : "navy"}>
+                {user.role === "ADMIN" ? dict.admin.staff.roleAdmin : dict.admin.staff.roleStaff}
+              </Badge>
             </div>
-            <Badge tone={user.role === "ADMIN" ? "gold" : "navy"}>
-              {user.role === "ADMIN" ? dict.admin.staff.roleAdmin : dict.admin.staff.roleStaff}
-            </Badge>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <LanguageSwitch locale={locale} label={dict.switchLabel} compact />
             <Link
               href="/"
-              className="rounded-lg px-2.5 py-2 text-[0.78rem] font-medium text-navy-800 hover:bg-white"
+              className="marafid-header-link"
             >
               {dict.auth.backToSite}
             </Link>
