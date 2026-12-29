@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays, MapPin, QrCode, ShieldCheck, Ticket } from "lucide-react";
+import { CalendarDays, Ticket, MapPin, QrCode, ShieldCheck } from "lucide-react";
 import { getDictionary, localized } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { EVENT_DURATION_DAYS } from "@/config/event";
@@ -10,6 +10,7 @@ import { ORGANIZATION_TYPES } from "@/lib/types";
 import { PageHero } from "@/components/site/page-hero";
 import { RegistrationForm } from "@/components/site/registration-form";
 import { Card } from "@/components/ui/card";
+import { chefCopy } from "@/lib/chef-copy";
 
 export const metadata: Metadata = {
   title: "التسجيل | Register",
@@ -126,6 +127,22 @@ export default async function RegisterPage() {
                   </div>
                 </div>
               </dl>
+            </div>
+
+            <div className="rounded-2xl border border-gold-200 bg-gold-50 p-5">
+              <h2 className="flex items-center gap-2 text-[0.85rem] font-bold text-navy-900">
+                <Ticket className="h-4 w-4 text-gold-700" aria-hidden="true" />
+                {chefCopy[locale].title}
+              </h2>
+              <p className="mt-1.5 text-[0.75rem] leading-6 text-muted">
+                {chefCopy[locale].eyebrow}
+              </p>
+              <Link
+                href={`/${locale}/chefs/register`}
+                className="mt-3 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-navy-800 underline underline-offset-4 hover:text-gold-700"
+              >
+                {chefCopy[locale].nav}
+              </Link>
             </div>
 
             <div className="rounded-2xl border border-border bg-white p-5">

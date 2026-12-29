@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, MapPin, QrCode, ShieldCheck, Ticket } from "lucide-react";
+import { ArrowLeft, CalendarDays, Ticket, MapPin, QrCode, ShieldCheck } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/lib/types";
 import type { EventSettingsView } from "@/lib/types";
 import { localized } from "@/i18n";
 import { EVENT_DURATION_DAYS } from "@/config/event";
+import { chefCopy } from "@/lib/chef-copy";
 import { formatEventDate } from "@/lib/site-content";
 import { buttonVariants } from "@/components/ui/button";
 import { Countdown } from "@/components/site/countdown";
@@ -78,6 +79,13 @@ export function Hero({
             >
               {localized(hero.secondaryCta, locale)}
             </a>
+            <Link
+              href={`/${locale}/chefs/register`}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-gold-300/55 bg-gold-300/10 px-6 text-[0.92rem] font-semibold text-gold-100 backdrop-blur-sm transition-colors hover:bg-gold-300/20"
+            >
+              <Ticket className="h-4.5 w-4.5" aria-hidden="true" />
+              {chefCopy[locale].nav}
+            </Link>
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.76rem] font-medium text-white/70">

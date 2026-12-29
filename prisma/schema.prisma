@@ -283,3 +283,53 @@ model RateLimit {
   @@index([windowStart])
   @@map("rate_limits")
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Saudi Menu Workshop — chef registration
+//
+// A separate table on purpose: chefs are workshop participants, not forum
+// visitors. They get their own card and QR token and never appear in the
+// visitor lists, exports or check-in flow. `chef_number_seq` issues the
+// human-readable number inside the same transaction as the insert.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum ChefSpecialty {
+  EXECUTIVE_CHEF
+  SOUS_CHEF
+  STATION_CHEF
+  COOK
+  CENTRAL_KITCHEN_SUPERVISOR
+  CULINARY_TRAINER
+  OTHER
+}
+
+model ChefRegistration {
+  id              String             @id @default(uuid()) @db.Uuid
+  chefNumber      String             @unique @map("chef_number")
+  fullName        String             @map("full_name")
+  email           String
+  emailNormalized String             @map("email_normalized")
+  phone           String
+  phoneNormalized String             @unique @map("phone_normalized")
+  countryCode     String             @map("country_code")
+  company         String
+  /// Where the chef is coming from (city / organization).
+  origin          String
+  specialty       ChefSpecialty
+  locale          String             @default("ar")
+  consentAt       DateTime           @map("consent_at")
+  status          RegistrationStatus @default(CONFIRMED)
+  tokenHash       String             @unique @map("token_hash")
+  /// AES-256-GCM encrypted raw token, so the card link can be re-issued.
+  tokenCipher     String             @map("token_cipher")
+  issuedAt        DateTime           @default(now()) @map("issued_at")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+  cancelledAt     DateTime?          @map("cancelled_at")
+
+  @@index([createdAt])
+  @@index([emailNormalized])
+  @@index([specialty])
+  @@index([status])
+  @@map("chef_registrations")
+}
