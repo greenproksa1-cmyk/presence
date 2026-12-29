@@ -139,6 +139,7 @@ export interface Dictionary {
     imageFileName: string;
     registrationNo: string;
     date: string;
+    visitHours: string;
     venue: string;
     status: string;
     confirmed: string;
@@ -513,6 +514,7 @@ const ar: Dictionary = {
     imageFileName: "تذكرة-منتدى-مكة",
     registrationNo: "رقم التسجيل",
     date: "تاريخ المنتدى",
+    visitHours: "أوقات الزيارة",
     venue: "مكان الإقامة",
     status: "حالة التذكرة",
     confirmed: "مؤكدة",
@@ -905,6 +907,7 @@ const en: Dictionary = {
     imageFileName: "makkah-forum-ticket",
     registrationNo: "Registration no.",
     date: "Forum date",
+    visitHours: "Visit hours",
     venue: "Venue",
     status: "Ticket status",
     confirmed: "Confirmed",

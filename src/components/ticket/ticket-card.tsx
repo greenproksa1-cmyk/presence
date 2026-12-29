@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { CalendarDays, MapPin, QrCode, ShieldCheck } from "lucide-react";
+import { CalendarDays, Clock, MapPin, QrCode, ShieldCheck } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionary";
 import type { EventSettingsView, Locale } from "@/lib/types";
 import type { TicketView } from "@/lib/registration-service";
 import { localized } from "@/i18n";
 import { formatEventDate } from "@/lib/site-content";
+import { event } from "@/config/event";
 import { formatDateTime } from "@/lib/format";
 import { Badge } from "@/components/ui/card";
 import { cn } from "@/lib/format";
@@ -142,6 +143,15 @@ export function TicketCard({
               </dt>
               <dd className="mt-1 text-[0.82rem] font-semibold leading-6 text-navy-900">
                 {formatEventDate(locale, settings.eventDate)}
+              </dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="flex items-center gap-1.5 text-[0.63rem] font-medium tracking-wide text-muted-soft">
+                <Clock className="h-3 w-3" aria-hidden="true" />
+                {dict.ticket.visitHours}
+              </dt>
+              <dd className="mt-1 text-[0.82rem] font-semibold leading-6 text-navy-900">
+                {locale === "ar" ? event.visitHoursAr : event.visitHoursEn}
               </dd>
             </div>
             <div className="sm:col-span-2">

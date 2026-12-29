@@ -2,7 +2,9 @@
  * Single source of truth for event information.
  *
  * DATE: Sunday 10 through Tuesday 12 January 2027, inclusive.
- * Public dates describe the event window, not daily session hours.
+ * Public dates describe the event window; the daily visitor hours are
+ * published separately as `visitHoursAr` / `visitHoursEn` and are the same
+ * on every one of the three days.
  *
  * BASE_PATH: When this deployment is mounted under a sub-path (e.g. /
  * on expomakkah.com) set `NEXT_PUBLIC_BASE_PATH=/`. When hosted on its own
@@ -28,6 +30,9 @@ export const event = {
   displayDateAr: "من 10 إلى 12 يناير 2027",
   displayDateEn: "10–12 January 2027",
   doorsOpen: "09:00",
+  /** Published visitor hours — identical on all three forum days. */
+  visitHoursAr: "١٠ صباحاً – ٥ مساءً",
+  visitHoursEn: "10:00 AM – 5:00 PM",
   timezone: "Asia/Riyadh",
   mainSiteUrl: "https://expomakkah.com/ar",
   /** Optional support contact. Hidden everywhere when empty. */
