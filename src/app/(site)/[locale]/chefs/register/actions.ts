@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { hashIp, hashToken } from "@/lib/crypto";
 import { normalizeLocale } from "@/i18n";
@@ -131,23 +132,26 @@ export async function registerChefAction(
     createdAt: Date.now(),
   });
 
-  // Best effort, exactly like the visitor ticket: a failed email never rolls
-  // back a confirmed registration, and the card is already on screen.
-  try {
-    await sendChefCardEmail({
-      chefId: created.chefId,
-      chefNumber: created.chefNumber,
-      fullName: created.fullName,
-      email: input.email,
-      company: input.company,
-      origin: input.origin,
-      specialty: input.specialty,
-      token: created.token,
-      locale,
-    });
-  } catch (error) {
-    console.error("[chef] card email failed", error);
-  }
+  // Same as the visitor flow: the card is on screen first, the email goes out
+  // after the response is flushed. A failure never rolls back the registration
+  // and is recorded on the chef row by sendChefCardEmail.
+  after(async () => {
+    try {
+      await sendChefCardEmail({
+        chefId: created.chefId,
+        chefNumber: created.chefNumber,
+        fullName: created.fullName,
+        email: input.email,
+        company: input.company,
+        origin: input.origin,
+        specialty: input.specialty,
+        token: created.token,
+        locale,
+      });
+    } catch (error) {
+      console.error("[chef] card email failed", error);
+    }
+  });
 
   redirect(`${event.basePath === "/" ? "" : event.basePath}/${locale}/chefs/success`);
 }

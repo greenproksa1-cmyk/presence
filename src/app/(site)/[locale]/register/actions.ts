@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { hashIp, hashToken } from "@/lib/crypto";
 import { getDictionary, normalizeLocale } from "@/i18n";
@@ -117,20 +118,23 @@ export async function registerAction(
     return { ok: false, code: "system", formError: messages.system };
   }
 
-  // Email delivery is attempted immediately but its failure never rolls back a
-  // confirmed registration. The result is logged and shown honestly later.
-  try {
-    await sendTicketEmail({
-      registrationId: created.registrationId,
-      registrationNumber: created.registrationNumber,
-      fullName: created.fullName,
-      email: created.email,
-      token: created.token,
-      locale,
-    });
-  } catch (error) {
-    console.error("[register] ticket email failed", error);
-  }
+  // The ticket is shown on screen first: the email is sent after the response
+  // has been flushed, so a slow mail provider can never hold up the visitor.
+  // Delivery state is still written to `email_logs` by sendTicketEmail.
+  after(async () => {
+    try {
+      await sendTicketEmail({
+        registrationId: created.registrationId,
+        registrationNumber: created.registrationNumber,
+        fullName: created.fullName,
+        email: created.email,
+        token: created.token,
+        locale,
+      });
+    } catch (error) {
+      console.error("[register] ticket email failed", error);
+    }
+  });
 
   await recordAudit({
     actor: null,

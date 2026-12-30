@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
-import { parseSiteContent } from "@/lib/site-content";
+import { invalidateEventSettingsCache, parseSiteContent } from "@/lib/site-content";
 import { recordAudit } from "@/lib/audit";
 import { getRequestMeta } from "@/lib/request";
 
@@ -75,6 +75,8 @@ export async function updateSettingsAction(
       create: { id: "main", ...data },
       update: data,
     });
+    // Every page reads these settings through a short-lived cache.
+    invalidateEventSettingsCache();
 
     const meta = await getRequestMeta();
     await recordAudit({

@@ -62,19 +62,23 @@ export default async function AdminRegistrationsPage({
   let count = 0;
   let loadFailed = false;
   try {
-    [rows, count] = await Promise.all([
-      prisma.registration.findMany({
-        where,
-        orderBy: { createdAt: "desc" },
-        skip: (page - 1) * PAGE_SIZE,
-        take: PAGE_SIZE,
-        include: {
-          ticket: { select: { status: true } },
-          checkIn: { select: { checkedInAt: true } },
-        },
-      }),
-      prisma.registration.count({ where }),
-    ]);
+    rows = await prisma.registration.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+      include: {
+        ticket: { select: { status: true } },
+        checkIn: { select: { checkedInAt: true } },
+      },
+    });
+    // One fewer round trip on the common case: when the first page is not full
+    // it is the whole table, so the exact total is already known. The separate
+    // count only runs once there is more than one page.
+    count =
+      page === 1 && rows.length < PAGE_SIZE
+        ? rows.length
+        : await prisma.registration.count({ where });
   } catch (error) {
     loadFailed = true;
     console.error("[admin/registrations] query failed", error);

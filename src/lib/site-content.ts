@@ -401,7 +401,7 @@ export function parseSiteContent(raw: unknown): SiteContent {
   return mergeValue(DEFAULT_CONTENT, raw);
 }
 
-export async function getEventSettings(): Promise<EventSettingsView> {
+async function loadEventSettings(): Promise<EventSettingsView> {
   try {
     const row = await prisma.eventSettings.findUnique({ where: { id: "main" } });
     if (!row) return DEFAULT_SETTINGS;
@@ -435,6 +435,34 @@ export async function getEventSettings(): Promise<EventSettingsView> {
     }
     return DEFAULT_SETTINGS;
   }
+}
+
+const SETTINGS_CACHE_TTL_MS = 60_000;
+let settingsCache: { value: EventSettingsView; at: number } | null = null;
+
+/** Drops the in-process settings cache. Call it after an admin edit. */
+export function invalidateEventSettingsCache(): void {
+  settingsCache = null;
+}
+
+/**
+ * Event settings for the current render.
+ *
+ * The row only changes when an admin saves the settings form, yet every public
+ * page and every admin screen reads it — one database round trip each, against
+ * a database that is a network hop away. A short in-process cache removes that
+ * round trip; admin saves invalidate it so edits still show immediately.
+ * A failed read is never cached, so a temporary outage heals on the next render.
+ */
+export async function getEventSettings(): Promise<EventSettingsView> {
+  if (settingsCache && Date.now() - settingsCache.at < SETTINGS_CACHE_TTL_MS) {
+    return settingsCache.value;
+  }
+  const value = await loadEventSettings();
+  if (value !== DEFAULT_SETTINGS) {
+    settingsCache = { value, at: Date.now() };
+  }
+  return value;
 }
 
 function gregorian(locale: Locale): Intl.DateTimeFormatOptions {
