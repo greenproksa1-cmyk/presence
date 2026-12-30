@@ -18,6 +18,7 @@ import { getClientIp } from "@/lib/request";
 import { turnstileConfigured, verifyTurnstile } from "@/lib/turnstile";
 import { setRecentChefCard } from "@/lib/recent-chef";
 import { recordAudit } from "@/lib/audit";
+import { sendChefCardEmail } from "@/lib/chef-email";
 import { event } from "@/config/event";
 import type { ChefActionState } from "@/lib/chef-state";
 
@@ -129,6 +130,24 @@ export async function registerChefAction(
     chefId: created.chefId,
     createdAt: Date.now(),
   });
+
+  // Best effort, exactly like the visitor ticket: a failed email never rolls
+  // back a confirmed registration, and the card is already on screen.
+  try {
+    await sendChefCardEmail({
+      chefId: created.chefId,
+      chefNumber: created.chefNumber,
+      fullName: created.fullName,
+      email: input.email,
+      company: input.company,
+      origin: input.origin,
+      specialty: input.specialty,
+      token: created.token,
+      locale,
+    });
+  } catch (error) {
+    console.error("[chef] card email failed", error);
+  }
 
   redirect(`${event.basePath === "/" ? "" : event.basePath}/${locale}/chefs/success`);
 }

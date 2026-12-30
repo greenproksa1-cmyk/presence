@@ -167,6 +167,7 @@ export default async function AdminChefsPage({
                   <th className="px-3 py-2.5 text-start font-medium">{copy.admin.email}</th>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.admin.date}</th>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.admin.status}</th>
+                  <th className="px-3 py-2.5 text-start font-medium">{copy.admin.email}</th>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.admin.card}</th>
                 </tr>
               </thead>
@@ -199,6 +200,30 @@ export default async function AdminChefsPage({
                         <Badge tone={row.status === "CONFIRMED" ? "success" : "danger"}>
                           {row.status === "CONFIRMED" ? copy.confirmed : copy.cancelled}
                         </Badge>
+                      </td>
+                      <td className="px-3 py-3">
+                        <span title={row.emailError ?? undefined}>
+                          <Badge
+                            tone={
+                              row.emailStatus === "SENT"
+                                ? "success"
+                                : row.emailStatus === "FAILED"
+                                  ? "danger"
+                                  : row.emailStatus === "SKIPPED"
+                                    ? "warning"
+                                    : "neutral"
+                            }
+                          >
+                            {
+                              {
+                                SENT: locale === "ar" ? "أُرسل" : "Sent",
+                                FAILED: locale === "ar" ? "فشل" : "Failed",
+                                SKIPPED: locale === "ar" ? "لم يُرسل" : "Not sent",
+                                PENDING: locale === "ar" ? "قيد الإرسال" : "Pending",
+                              }[row.emailStatus]
+                            }
+                          </Badge>
+                        </span>
                       </td>
                       <td className="px-3 py-3">
                         {rawToken ? (
