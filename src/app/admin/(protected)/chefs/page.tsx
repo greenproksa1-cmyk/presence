@@ -11,6 +11,7 @@ import { decryptTicketToken } from "@/lib/crypto";
 import { Badge, Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/field";
+import { resendChefCardEmailAction, sendPendingChefCardsAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -73,6 +74,9 @@ export default async function AdminChefsPage({
     console.error("[admin/chefs] query failed", error);
   }
 
+  // Derived from the page already loaded: no extra query just to show a button.
+  const hasPendingCards = rows.some((row) => row.emailStatus !== "SENT");
+
   const totalPages = Math.max(1, Math.ceil(count / PAGE_SIZE));
   const buildHref = (nextPage: number) => {
     const search = new URLSearchParams();
@@ -91,6 +95,15 @@ export default async function AdminChefsPage({
           <p className="mt-1 text-sm text-muted">{copy.admin.subtitle}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {hasPendingCards ? (
+            <form action={sendPendingChefCardsAction}>
+              <Button type="submit" variant="primary" size="sm">
+                {locale === "ar"
+                  ? "إرسال البطاقات غير المرسلة"
+                  : "Send unsent cards"}
+              </Button>
+            </form>
+          ) : null}
           <Button asChild variant="gold" size="sm">
             <a href="/api/admin/chefs-export?format=xlsx" download>
               <Download className="h-4 w-4" aria-hidden="true" />
@@ -228,6 +241,12 @@ export default async function AdminChefsPage({
                         </span>
                       </td>
                       <td className="px-3 py-3">
+                        <form action={resendChefCardEmailAction} className="mb-1.5">
+                          <input type="hidden" name="id" value={row.id} />
+                          <Button type="submit" variant="outline" size="sm">
+                            {locale === "ar" ? "إرسال البريد" : "Send email"}
+                          </Button>
+                        </form>
                         {rawToken ? (
                           <Link
                             href={chefCardUrl(rawToken, row.locale === "en" ? "en" : "ar")}
