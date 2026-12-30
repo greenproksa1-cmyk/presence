@@ -58,17 +58,16 @@ export default async function AdminChefsPage({
   let count = 0;
   let loadFailed = false;
   try {
-    rows = await prisma.chefRegistration.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
-    });
-    // Same shortcut as the visitor list: a short first page is the whole table.
-    count =
-      page === 1 && rows.length < PAGE_SIZE
-        ? rows.length
-        : await prisma.chefRegistration.count({ where });
+    // Both queries go out together, for the same reason as the visitor list.
+    [rows, count] = await Promise.all([
+      prisma.chefRegistration.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip: (page - 1) * PAGE_SIZE,
+        take: PAGE_SIZE,
+      }),
+      prisma.chefRegistration.count({ where }),
+    ]);
   } catch (error) {
     loadFailed = true;
     console.error("[admin/chefs] query failed", error);
