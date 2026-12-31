@@ -101,9 +101,9 @@ export async function sendChefCardEmail(payload: SendChefCardPayload): Promise<S
 
   const labels = ar
     ? {
-        eyebrow: "بطاقة طاهٍ — ورشة المنيو السعودي",
+        eyebrow: "بطاقة الطاهي — ورشة المنيو السعودي",
         greeting: "مرحبًا",
-        intro: `تم تسجيلك في ${copy.workshopName}. هذه بطاقتك كطاهٍ، وتقدر تفتحها وتحمّلها من الرابط أدناه.`,
+        intro: `تم تسجيلك في ${copy.workshopName}. هذه بطاقتك كطاهي، وتقدر تفتحها وتحمّلها من الرابط أدناه.`,
         chefNumber: "رقم الطاهي",
         specialty: "التخصص",
         employer: "جهة العمل",
