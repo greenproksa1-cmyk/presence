@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/types";
 import { exhibitorCopy } from "@/lib/exhibitor-copy";
 import { cn } from "@/lib/format";
 import { FitBlock } from "@/components/exhibitor/fit-block";
+import { FitLine } from "@/components/exhibitor/fit-line";
 
 /**
  * Print geometry of one exhibitor badge, in millimetres.
@@ -36,19 +37,6 @@ export interface ExhibitorBadgeView {
   name: string;
   company: string;
   position: string;
-}
-
-/**
- * Name size, in mm, stepped down as the name gets longer so a badge always
- * keeps the same shape: the name is read from a few metres away, so it starts
- * as large as the card allows.
- */
-function nameSizeMm(name: string) {
-  const length = name.trim().length;
-  if (length > 40) return "8.4mm";
-  if (length > 34) return "9.2mm";
-  if (length > 26) return "10mm";
-  return "11mm";
 }
 
 /**
@@ -93,6 +81,14 @@ export function ExhibitorBadge({
       }}
       aria-label={`${copy.badgeTitle} — ${exhibitor.name}`}
     >
+      {/* The card's own colour is painted by a child layer, not by this
+          element: the PDF rasteriser drops the root element's background. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ backgroundColor: IDENTITY.maroon, borderRadius: "inherit", zIndex: 0 }}
+      />
+
       {/* header band */}
       <div
         className="relative"
@@ -100,6 +96,7 @@ export function ExhibitorBadge({
           flex: "0 0 23mm",
           height: "23mm",
           backgroundColor: IDENTITY.greenDeep,
+          zIndex: 1,
         }}
       >
         <span
@@ -134,7 +131,7 @@ export function ExhibitorBadge({
       </div>
 
       {/* body */}
-      <div className="relative" style={{ flex: "1 1 auto", overflow: "hidden" }}>
+      <div className="relative" style={{ flex: "1 1 auto", overflow: "hidden", zIndex: 1 }}>
         <svg
           className="absolute inset-y-0 left-0"
           width="13mm"
@@ -204,17 +201,13 @@ export function ExhibitorBadge({
               </span>
             </div>
 
-            <p
-              className="break-words font-bold"
-              style={{
-                marginTop: "3.6mm",
-                fontSize: nameSizeMm(exhibitor.name),
-                lineHeight: 1.08,
-                textWrap: "balance",
-              }}
-            >
-              {exhibitor.name}
-            </p>
+            <FitLine
+              text={exhibitor.name}
+              maxMm={11}
+              minMm={5.2}
+              className="font-bold"
+              style={{ marginTop: "3.6mm", lineHeight: 1.15 }}
+            />
             <p
               className="break-words"
               style={{
@@ -278,6 +271,7 @@ export function ExhibitorBadge({
           height: "11mm",
           backgroundColor: IDENTITY.greenDeep,
           padding: "0 6mm",
+          zIndex: 1,
         }}
       >
         <div className="flex items-baseline" style={{ gap: "3mm" }}>
