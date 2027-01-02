@@ -3,7 +3,6 @@ import { ArrowLeft } from "lucide-react";
 import { getLocale } from "@/i18n/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
-import { getEventSettings } from "@/lib/site-content";
 import { exhibitorCopy } from "@/lib/exhibitor-copy";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -67,14 +66,12 @@ export default async function ExhibitorCardsPage({
   const params = await searchParams;
   const singleId = (params.id ?? "").trim();
 
-  const settings = await getEventSettings();
-
   let rows: Awaited<ReturnType<typeof prisma.exhibitor.findMany>> = [];
   let loadFailed = false;
   try {
     rows = await prisma.exhibitor.findMany({
       where: singleId ? { id: singleId } : {},
-      orderBy: [{ boothNumber: "asc" }, { createdAt: "asc" }],
+      orderBy: [{ position: "asc" }, { createdAt: "asc" }],
       take: 300,
     });
   } catch (error) {
@@ -84,12 +81,20 @@ export default async function ExhibitorCardsPage({
 
   const cardIds = rows.map((row) => `exhibitor-badge-${row.id}`);
   const fileName = singleId
-    ? `${copy.singleFileName}-${rows[0]?.boothNumber ?? "card"}`
+    ? `${copy.singleFileName}-${rows[0]?.position ?? "card"}`
     : copy.allFileName;
 
   return (
     <div className="container-page space-y-5 py-6 sm:py-8">
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
+      {/* The identity sets its Arabic in Noto Naskh Arabic; loaded for the
+          badges only, so the printed cards match the forum identity. */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap"
+      />
 
       <header className="no-print flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -148,9 +153,8 @@ export default async function ExhibitorCardsPage({
                     id: row.id,
                     name: row.name,
                     company: row.company,
-                    boothNumber: row.boothNumber,
+                    position: row.position,
                   }}
-                  settings={settings}
                   locale={locale}
                   className="shadow-card"
                 />

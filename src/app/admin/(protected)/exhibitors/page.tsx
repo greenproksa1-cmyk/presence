@@ -40,7 +40,7 @@ export default async function AdminExhibitorsPage({
         OR: [
           { name: { contains: q, mode: "insensitive" } },
           { company: { contains: q, mode: "insensitive" } },
-          { boothNumber: { contains: q, mode: "insensitive" } },
+          { position: { contains: q, mode: "insensitive" } },
         ],
       }
     : {};
@@ -52,7 +52,7 @@ export default async function AdminExhibitorsPage({
     [rows, count] = await Promise.all([
       prisma.exhibitor.findMany({
         where,
-        orderBy: [{ boothNumber: "asc" }, { createdAt: "asc" }],
+        orderBy: [{ position: "asc" }, { createdAt: "asc" }],
         take: 300,
       }),
       prisma.exhibitor.count(),
@@ -113,7 +113,7 @@ export default async function AdminExhibitorsPage({
         <Card className="border-red-200 bg-red-50 p-4 sm:p-5">
           <h2 className="text-base font-bold text-red-900">{copy.confirmTitle}</h2>
           <p className="mt-1 text-sm leading-6 text-red-800">
-            {copy.removeConfirm} — «{pendingDelete.name}» · {copy.boothLabel} {pendingDelete.boothNumber}
+            {copy.removeConfirm} — «{pendingDelete.name}» · {copy.positionLabel} {pendingDelete.position}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <form action={deleteExhibitorAction}>
@@ -177,16 +177,16 @@ export default async function AdminExhibitorsPage({
               />
             </Field>
 
-            <Field label={copy.booth} htmlFor="exhibitor-booth" required hint={copy.boothHint}>
+            <Field label={copy.position} htmlFor="exhibitor-position" required hint={copy.positionHint}>
               <Input
-                id="exhibitor-booth"
-                name="boothNumber"
-                defaultValue={editing?.boothNumber ?? ""}
-                placeholder={copy.boothPlaceholder}
-                maxLength={32}
+                id="exhibitor-position"
+                name="position"
+                defaultValue={editing?.position ?? ""}
+                placeholder={copy.positionPlaceholder}
+                maxLength={60}
                 required
                 autoComplete="off"
-                dir="ltr"
+                dir="auto"
               />
             </Field>
 
@@ -252,7 +252,7 @@ export default async function AdminExhibitorsPage({
                 <tr>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.name}</th>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.company}</th>
-                  <th className="px-3 py-2.5 text-start font-medium">{copy.booth}</th>
+                  <th className="px-3 py-2.5 text-start font-medium">{copy.position}</th>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.createdAt}</th>
                   <th className="px-3 py-2.5 text-start font-medium">{copy.card}</th>
                 </tr>
@@ -267,7 +267,7 @@ export default async function AdminExhibitorsPage({
                         dir="ltr"
                         className="inline-block rounded-md bg-cream-200 px-2 py-1 font-mono text-[0.78rem] font-bold text-navy-900"
                       >
-                        {row.boothNumber}
+                        {row.position}
                       </span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-[0.72rem] text-muted">

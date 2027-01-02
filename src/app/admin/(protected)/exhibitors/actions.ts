@@ -20,14 +20,14 @@ export async function createExhibitorAction(formData: FormData): Promise<void> {
 
   const name = clean(formData.get("name"), 120);
   const company = clean(formData.get("company"), 160);
-  const boothNumber = clean(formData.get("boothNumber"), 32);
+  const position = clean(formData.get("position"), 60);
 
-  if (!name || !company || !boothNumber) {
+  if (!name || !company || !position) {
     redirect(`${LIST_PATH}?error=invalid`);
   }
 
   const row = await prisma.exhibitor.create({
-    data: { name, company, boothNumber },
+    data: { name, company, position },
     select: { id: true },
   });
 
@@ -36,7 +36,7 @@ export async function createExhibitorAction(formData: FormData): Promise<void> {
     action: "exhibitor.created",
     entityType: "exhibitor",
     entityId: row.id,
-    details: { name, company, boothNumber },
+    details: { name, company, position },
   });
 
   revalidatePath(LIST_PATH);
@@ -49,16 +49,16 @@ export async function updateExhibitorAction(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   const name = clean(formData.get("name"), 120);
   const company = clean(formData.get("company"), 160);
-  const boothNumber = clean(formData.get("boothNumber"), 32);
+  const position = clean(formData.get("position"), 60);
 
-  if (!id || !name || !company || !boothNumber) {
+  if (!id || !name || !company || !position) {
     redirect(`${LIST_PATH}?error=invalid${id ? `&edit=${id}` : ""}`);
   }
 
   const row = await prisma.exhibitor
     .update({
       where: { id },
-      data: { name, company, boothNumber },
+      data: { name, company, position },
       select: { id: true },
     })
     .catch((error: unknown) => {
@@ -73,7 +73,7 @@ export async function updateExhibitorAction(formData: FormData): Promise<void> {
     action: "exhibitor.updated",
     entityType: "exhibitor",
     entityId: row.id,
-    details: { name, company, boothNumber },
+    details: { name, company, position },
   });
 
   revalidatePath(LIST_PATH);
@@ -86,7 +86,7 @@ export async function deleteExhibitorAction(formData: FormData): Promise<void> {
   if (!id) redirect(LIST_PATH);
 
   const removed = await prisma.exhibitor
-    .delete({ where: { id }, select: { id: true, name: true, boothNumber: true } })
+    .delete({ where: { id }, select: { id: true, name: true, position: true } })
     .catch((error: unknown) => {
       console.error("[admin/exhibitors] delete failed", error);
       return null;
@@ -98,7 +98,7 @@ export async function deleteExhibitorAction(formData: FormData): Promise<void> {
       action: "exhibitor.deleted",
       entityType: "exhibitor",
       entityId: removed.id,
-      details: { name: removed.name, boothNumber: removed.boothNumber },
+      details: { name: removed.name, position: removed.position },
     });
   }
 
