@@ -179,7 +179,7 @@ export default async function AdminExhibitorsPage({
             </div>
           </form>
         </Card>
-      ) : null}
+      )}
 
       <Card className="p-3 sm:p-4">
         <form method="get" action="/admin/exhibitors" className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
