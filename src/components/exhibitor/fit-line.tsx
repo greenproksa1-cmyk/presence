@@ -35,17 +35,34 @@ export function FitLine({
       frame = requestAnimationFrame(() => {
         const parent = el.parentElement;
         if (!parent) return;
-        const available = parent.clientWidth;
+        // Keep a safety margin on both sides so a glyph is never trimmed.
+        const available = parent.clientWidth * 0.96;
         if (!available) return;
 
-        // Measure at the largest size, then scale the font down by the ratio
-        // that the line overflows by.
-        el.style.fontSize = `${maxMm}mm`;
-        const needed = el.scrollWidth;
+        // scrollWidth is unreliable for a clipped RTL line (Chrome reports the
+        // visible width when the overflow is on the left), so the text is
+        // measured on an off-screen probe with the same font.
+        const computed = getComputedStyle(el);
+        const probe = document.createElement("span");
+        probe.textContent = el.textContent ?? "";
+        probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;white-space:nowrap";
+        probe.style.fontFamily = computed.fontFamily;
+        probe.style.fontWeight = computed.fontWeight;
+        probe.style.fontStyle = computed.fontStyle;
+        probe.style.letterSpacing = computed.letterSpacing;
+        probe.style.fontSize = `${maxMm}mm`;
+        parent.appendChild(probe);
+        let needed = probe.getBoundingClientRect().width;
+        parent.removeChild(probe);
+
+        if (!needed) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          needed = range.getBoundingClientRect().width;
+        }
         if (!needed) return;
 
-        const next =
-          needed > available ? Math.max(minMm, (maxMm * available) / needed * 0.985) : maxMm;
+        const next = needed > available ? Math.max(minMm, (maxMm * available) / needed) : maxMm;
         setSize(Number(next.toFixed(2)));
       });
     };

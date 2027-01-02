@@ -29,7 +29,7 @@ export function ExhibitorCardActions({
     if (busy || cardIds.length === 0) return;
     setBusy(true);
     try {
-      const [{ toPng }, { jsPDF }] = await Promise.all([
+      const [{ toJpeg }, { jsPDF }] = await Promise.all([
         import("html-to-image"),
         import("jspdf"),
       ]);
@@ -37,23 +37,30 @@ export function ExhibitorCardActions({
       // Each badge is rasterised by the browser (shaped Arabic, embedded fonts,
       // the logo) and then placed full-bleed on its own 90 × 130 mm page, so
       // what prints is exactly the card on screen.
+      //
+      // 2.1× is about 200 dpi on paper, which is sharp for an office printer,
+      // and JPEG at 0.95 keeps a card near 90 KB instead of the megabyte a
+      // full-colour PNG costs, so a whole exhibitor list still fits in one
+      // small file.
       const pdf = new jsPDF({
         orientation: "portrait",
         unit: "mm",
         format: [CARD_WIDTH_MM, CARD_HEIGHT_MM],
+        compress: true,
       });
 
       let placed = 0;
       for (const id of cardIds) {
         const element = document.getElementById(id);
         if (!element) continue;
-        const dataUrl = await toPng(element, {
-          pixelRatio: 3,
+        const dataUrl = await toJpeg(element, {
+          pixelRatio: 2.1,
+          quality: 0.95,
           cacheBust: true,
           backgroundColor: "#ffffff",
         });
         if (placed > 0) pdf.addPage([CARD_WIDTH_MM, CARD_HEIGHT_MM], "portrait");
-        pdf.addImage(dataUrl, "PNG", 0, 0, CARD_WIDTH_MM, CARD_HEIGHT_MM);
+        pdf.addImage(dataUrl, "JPEG", 0, 0, CARD_WIDTH_MM, CARD_HEIGHT_MM, undefined, "FAST");
         placed += 1;
       }
 
