@@ -22,6 +22,7 @@ export default async function ProtectedAdminLayout({
     { href: "/admin/dashboard", label: dict.nav.dashboard, permission: "dashboard:view" },
     { href: "/admin/registrations", label: dict.nav.registrations, permission: "registrations:view" },
     { href: "/admin/chefs", label: chefCopy[locale].adminNav, permission: "registrations:view" },
+    { href: "/admin/exhibitors", label: dict.nav.exhibitors, permission: "registrations:view" },
     { href: "/admin/check-in", label: dict.nav.checkIn, permission: "checkin:use" },
     { href: "/admin/staff", label: dict.nav.staff, permission: "staff:manage" },
     { href: "/admin/reports", label: dict.nav.reports, permission: "reports:view" },

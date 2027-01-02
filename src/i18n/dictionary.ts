@@ -14,6 +14,7 @@ export interface Dictionary {
     dashboard: string;
     registrations: string;
     checkIn: string;
+    exhibitors: string;
     staff: string;
     reports: string;
     settings: string;
@@ -386,6 +387,7 @@ const ar: Dictionary = {
     dashboard: "النظرة العامة",
     registrations: "التسجيلات",
     checkIn: "تسجيل الحضور",
+    exhibitors: "بطاقات العارضين",
     staff: "الفريق والصلاحيات",
     reports: "التقارير",
     settings: "إعدادات الموقع",
@@ -773,6 +775,7 @@ const en: Dictionary = {
     dashboard: "Dashboard",
     registrations: "Registrations",
     checkIn: "Check-in",
+    exhibitors: "Exhibitor cards",
     staff: "Team & access",
     reports: "Reports",
     settings: "Site settings",
