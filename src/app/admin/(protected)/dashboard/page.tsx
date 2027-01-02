@@ -11,10 +11,11 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
 
 async function loadDashboard() {
-  const [total, confirmed, cancelled, checkedIn, recent] = await Promise.all([
-    prisma.registration.count(),
-    prisma.registration.count({ where: { status: "CONFIRMED" } }),
-    prisma.registration.count({ where: { status: "CANCELLED" } }),
+  // One grouped read replaces three separate counts: on a database that is a
+  // network hop away, each extra query is a full round trip on the page's
+  // critical path.
+  const [byStatus, checkedIn, recent] = await Promise.all([
+    prisma.registration.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.checkIn.count(),
     prisma.registration.findMany({
       orderBy: { createdAt: "desc" },
@@ -25,7 +26,17 @@ async function loadDashboard() {
       },
     }),
   ]);
-  return { total, confirmed, cancelled, checkedIn, recent };
+
+  const countFor = (status: "CONFIRMED" | "CANCELLED") =>
+    byStatus.find((row) => row.status === status)?._count._all ?? 0;
+
+  return {
+    total: byStatus.reduce((sum, row) => sum + row._count._all, 0),
+    confirmed: countFor("CONFIRMED"),
+    cancelled: countFor("CANCELLED"),
+    checkedIn,
+    recent,
+  };
 }
 
 export default async function AdminDashboardPage() {

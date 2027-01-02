@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
-import { ArrowLeft, ExternalLink, Plus, Search, Save, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, Plus, Save, Search, Trash2, X } from "lucide-react";
 import { getLocale } from "@/i18n/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
@@ -9,7 +9,6 @@ import { exhibitorCopy } from "@/lib/exhibitor-copy";
 import { Badge, Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
-import { DeleteExhibitorButton } from "@/components/exhibitor/delete-exhibitor-button";
 import { createExhibitorAction, deleteExhibitorAction, updateExhibitorAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +19,7 @@ interface SearchParams {
   saved?: string;
   deleted?: string;
   error?: string;
+  delete?: string;
 }
 
 export default async function AdminExhibitorsPage({
@@ -63,6 +63,9 @@ export default async function AdminExhibitorsPage({
   }
 
   const editing = editId ? rows.find((row) => row.id === editId) ?? null : null;
+  const pendingDelete = (params.delete ?? "").trim()
+    ? rows.find((row) => row.id === (params.delete ?? "").trim()) ?? null
+    : null;
 
   return (
     <div className="container-page space-y-5 py-6 sm:py-8">
@@ -103,6 +106,27 @@ export default async function AdminExhibitorsPage({
           <Button asChild variant="outline" size="sm" className="mt-3">
             <a href="/admin/exhibitors">{copy.retry}</a>
           </Button>
+        </Card>
+      ) : null}
+
+      {pendingDelete ? (
+        <Card className="border-red-200 bg-red-50 p-4 sm:p-5">
+          <h2 className="text-base font-bold text-red-900">{copy.confirmTitle}</h2>
+          <p className="mt-1 text-sm leading-6 text-red-800">
+            {copy.removeConfirm} — «{pendingDelete.name}» · {copy.boothLabel} {pendingDelete.boothNumber}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <form action={deleteExhibitorAction}>
+              <input type="hidden" name="id" value={pendingDelete.id} />
+              <Button type="submit" variant="danger" className="gap-2">
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                {copy.confirmDelete}
+              </Button>
+            </form>
+            <Button asChild variant="outline">
+              <Link href="/admin/exhibitors">{copy.cancel}</Link>
+            </Button>
+          </div>
         </Card>
       ) : null}
 
@@ -257,10 +281,9 @@ export default async function AdminExhibitorsPage({
                         <Button asChild variant="outline" size="sm">
                           <Link href={`/admin/exhibitors?edit=${row.id}`}>{copy.edit}</Link>
                         </Button>
-                        <form action={deleteExhibitorAction}>
-                          <input type="hidden" name="id" value={row.id} />
-                          <DeleteExhibitorButton label={copy.remove} confirmText={copy.removeConfirm} />
-                        </form>
+                        <Button asChild variant="outline" size="sm">
+                          <Link href={`/admin/exhibitors?delete=${row.id}`}>{copy.remove}</Link>
+                        </Button>
                       </div>
                     </td>
                   </tr>
