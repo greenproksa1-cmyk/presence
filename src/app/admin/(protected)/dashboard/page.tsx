@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight, CalendarCheck, ChefHat, FileText, Users } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarCheck, ChefHat, FileText, Users } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { requireAdmin } from "@/lib/session";
@@ -484,7 +484,7 @@ function CounterPanel({
           </span>
           <Link href={href} className="inline-flex items-center gap-1 text-[12.5px] font-bold" style={{ color: accent }}>
             {hrefLabel}
-            <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-90" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       </div>
