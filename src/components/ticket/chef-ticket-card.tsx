@@ -125,22 +125,6 @@ export function ChefTicketCard({
                 </Badge>
               </dd>
             </div>
-            <div>
-              <dt className="text-[0.63rem] font-medium tracking-wide text-muted-soft">
-                {copy.phoneLabel}
-              </dt>
-              <dd dir="ltr" className="mt-1 text-start text-[0.85rem] font-semibold text-navy-900 rtl:text-right">
-                {view.phone}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[0.63rem] font-medium tracking-wide text-muted-soft">
-                {copy.emailLabel}
-              </dt>
-              <dd dir="ltr" className="mt-1 break-all text-[0.78rem] font-medium text-navy-900 rtl:text-right">
-                {view.email}
-              </dd>
-            </div>
             <div className="sm:col-span-2">
               <dt className="flex items-center gap-1.5 text-[0.63rem] font-medium tracking-wide text-muted-soft">
                 <CalendarDays className="h-3 w-3" aria-hidden="true" />
